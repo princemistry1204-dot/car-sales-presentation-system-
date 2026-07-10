@@ -101,6 +101,7 @@ if st.button("Submit", use_container_width=True):
         json=car_data
     )
     st.success(res.json()["message"])
+    
 
 
 st.subheader("Cars List")
