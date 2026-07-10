@@ -131,7 +131,6 @@ if setting == "Customer":
     cust_phone = st.number_input("Phone No")
     email = st.text_input("Email")
     driving_license = st.text_input("Driving License")
-
     btn = st.button("Submit", use_container_width=True)
 
     data = {
