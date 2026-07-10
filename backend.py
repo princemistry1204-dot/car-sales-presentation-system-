@@ -27,6 +27,46 @@ def add_car():
 
     return jsonify({"message": "Car Added Successfully"})
 
+@app.route("/get_cars",methods=["GET"])
+def Get_Cars():
+    
+    conn = sqlite3.connect("cars.db")
+    cmd = conn.cursor()
+    cmd.execute(" SELECT * FROM cars ")
+    data = cmd.fetchall()
+    cmd.close()
+    
+    return jsonify(data)
+
+@app.route("/update_cars/<int:car_id>", methods=["PUT"])
+def update_cars(car_id):
+
+    req = request.get_json()
+
+    conn = sqlite3.connect("cars.db")
+    cmd = conn.cursor()
+
+    cmd.execute("""
+    UPDATE cars
+    SET Brand = ?, Model = ?, Year = ?, Fuel_Type = ?, Status = ?
+    WHERE Car_ID = ?
+    """,
+    (
+        req["brand"],
+        req["model"],
+        req["year"],
+        req["fuel_type"],
+        req["status"],
+        car_id
+    ))
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Car Updated Successfully"})
+
+    
+    
 @app.route("/add_customer", methods=["POST"])
 def add_customer():
     req = request.get_json()

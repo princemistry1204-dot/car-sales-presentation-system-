@@ -77,28 +77,53 @@ st.set_page_config(
 setting = st.sidebar.radio(" ", ["Cars","Customer","Booking","Employees","Payments","Dashboard"])
 
 if setting == "Cars":
-
     st.title("Cars Info")
-    brand = st.text_input("Brand")
-    model = st.text_input("Model")
-    year = int(st.number_input("Year"))
-    fuel_type = st.text_input("Fuel Type")
-    status = st.text_input("Status")
 
-    btn = st.button("Submit", use_container_width=True)
+st.subheader("Add Cars")
 
-    data = {
-        "brand": brand,
-        "model": model,
-        "year": year,
-        "fuel_type": fuel_type,
-        "status": status
-    }
+brand = st.text_input("Brand")
+model = st.text_input("Model")
+year = int(st.number_input("Year"))
+fuel_type = st.text_input("Fuel Type")
+status = st.text_input("Status")
 
-    if btn:
-        res = requests.post("http://127.0.0.1:5000/add_car", json=data)
-        st.success(res)
-        
+car_data = {
+    "brand": brand,
+    "model": model,
+    "year": year,
+    "fuel_type": fuel_type,
+    "status": status
+}
+
+if st.button("Submit", use_container_width=True):
+    res = requests.post(
+        "http://127.0.0.1:5000/add_car",
+        json=car_data
+    )
+    st.success(res.json()["message"])
+
+
+st.subheader("Cars List")
+
+response = requests.get("http://127.0.0.1:5000/get_cars")
+cars = response.json()
+df = pd.DataFrame(
+    cars,
+    columns=["Car ID","Brand","Model","Year","FuelType","Status"]
+)
+st.dataframe(df, hide_index=True)
+
+st.subheader("Update Cars")
+car_id = int(st.number_input("Car ID"))
+if st.button("Update", use_container_width=True):
+
+    res = requests.put(
+        f"http://127.0.0.1:5000/update_cars/{car_id}",
+        json=car_data
+    )
+
+    st.success(res.json()["message"])
+       
 if setting == "Customer":
 
     st.title("Customer Info")
