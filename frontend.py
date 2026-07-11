@@ -79,62 +79,62 @@ setting = st.sidebar.radio(" ", ["Cars","Customer","Booking","Employees","Paymen
 if setting == "Cars":
     st.title("Cars Info")
 
-st.subheader("Add Cars")
+    st.subheader("Add Cars")
 
-brand = st.text_input("Brand")
-model = st.text_input("Model")
-year = int(st.number_input("Year"))
-fuel_type = st.text_input("Fuel Type")
-status = st.text_input("Status")
+    brand = st.text_input("Brand")
+    model = st.text_input("Model")
+    year = int(st.number_input("Year"))
+    fuel_type = st.text_input("Fuel Type")
+    status = st.text_input("Status")
 
-car_data = {
-    "brand": brand,
-    "model": model,
-    "year": year,
-    "fuel_type": fuel_type,
-    "status": status
-}
+    car_data = {
+        "brand": brand,
+        "model": model,
+        "year": year,
+        "fuel_type": fuel_type,
+        "status": status
+    }
 
-if st.button("Submit", use_container_width=True):
-    res = requests.post(
-        "http://127.0.0.1:5000/add_car",
-        json=car_data
+    if st.button("Submit", use_container_width=True,key="cars_submit"):
+        res = requests.post(
+            "http://127.0.0.1:5000/add_car",
+            json=car_data
+        )
+        st.success(res.json()["message"])
+        
+
+
+    st.subheader("Cars List")
+
+    response = requests.get("http://127.0.0.1:5000/get_cars")
+    cars = response.json()
+    df = pd.DataFrame(
+        cars,
+        columns=["Car ID","Brand","Model","Year","FuelType","Status"]
     )
-    st.success(res.json()["message"])
+    st.dataframe(df, hide_index=True)
+    st.subheader("Update Cars")
+    car_id = int(st.number_input("Car ID"))
     
-
-
-st.subheader("Cars List")
-
-response = requests.get("http://127.0.0.1:5000/get_cars")
-cars = response.json()
-df = pd.DataFrame(
-    cars,
-    columns=["Car ID","Brand","Model","Year","FuelType","Status"]
-)
-st.dataframe(df, hide_index=True)
-
-st.subheader("Update Cars")
-car_id = int(st.number_input("Car ID"))
-if st.button("Update", use_container_width=True):
-
-    res = requests.put(
+    if st.button("Update", use_container_width=True,key="cars_update"):
+        res = requests.put(
         f"http://127.0.0.1:5000/update_cars/{car_id}",
         json=car_data
     )
 
-    st.success(res.json()["message"])
+        st.success(res.json()["message"])
        
 if setting == "Customer":
-
     st.title("Customer Info")
+
+    st.subheader("Add Customer")
     name = st.text_input("Name")
     cust_phone = st.number_input("Phone No")
     email = st.text_input("Email")
     driving_license = st.text_input("Driving License")
-    btn = st.button("Submit", use_container_width=True)
+    btn = st.button("Submit", use_container_width=True,key="cust_submit")
 
-    data = {
+    cust_data = {
         "name": name,
         "cust_phone": cust_phone,
         "email": email,
@@ -142,8 +142,25 @@ if setting == "Customer":
     }
 
     if btn:
-        res = requests.post("http://127.0.0.1:5000/add_customer", json=data)
+        res = requests.post("http://127.0.0.1:5000/add_customer", json=cust_data)
         st.success(res.json()["message"])
+ 
+    st.subheader("Customer List")
+    response  = requests.get("http://127.0.0.1:5000/get_customers")
+    data = response.json()
+    df = pd.DataFrame(data,columns=["ID","Name","Phone","Email","Driving License"])
+    st.dataframe(df,hide_index=True)
+    
+    st.subheader("Select Customer")
+    id = st.selectbox("Select Your ID",df["ID"])
+    customer = df[df["ID"]==id]
+    st.write(customer)
+    
+    cust_id = int(st.number_input("Customer ID"))
+    st.subheader("Update Customer")
+    if st.button("Update", use_container_width=True,key="cust_update"):
+        response = requests.put(f"http://127.0.0.1:5000/update_customer/{cust_id}",json=cust_data)
+        st.success(response.json()["message"])
         
 if setting == "Employees":
 
@@ -153,7 +170,7 @@ if setting == "Employees":
     emp_phone = st.number_input("Phone No")
     salary = st.number_input("Salary")
 
-    btn = st.button("Submit", use_container_width=True)
+    btn = st.button("Submit", use_container_width=True,key="emp_submit")
 
     data = {
         "emp_name": emp_name,
@@ -176,7 +193,7 @@ if setting == "Booking":
     book_amount = st.number_input("Amount")
     book_status = st.text_input("Status")
 
-    btn = st.button("Submit", use_container_width=True)
+    btn = st.button("Submit", use_container_width=True,key="book_submit")
 
     data = {
         "cust_id": cust_id,
@@ -200,7 +217,7 @@ if setting == "Payments":
     payment_method = st.text_input("Method")
     payment_status = st.text_input("Status")
 
-    btn = st.button("Submit", use_container_width=True)
+    btn = st.button("Submit", use_container_width=True,key="pay_submit")
 
     data = {
         "booking_id": booking_id,

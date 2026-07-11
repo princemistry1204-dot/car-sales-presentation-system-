@@ -66,7 +66,6 @@ def update_cars(car_id):
     return jsonify({"message": "Car Updated Successfully"})
 
     
-    
 @app.route("/add_customer", methods=["POST"])
 def add_customer():
     req = request.get_json()
@@ -89,6 +88,44 @@ def add_customer():
     conn.close()
 
     return jsonify({"message": "Customer Added Successfully"})
+
+@app.route("/get_customers",methods=["GET"])
+def Get_Customers():
+    
+    conn = sqlite3.connect("cars.db")
+    cmd = conn.cursor()
+    cmd.execute(" SELECT * FROM customer ")
+    data = cmd.fetchall()
+    conn.close()
+    
+    return jsonify(data)
+
+@app.route("/update_customer/<int:cust_id>", methods=["PUT"])
+def update_customer(cust_id):
+
+    req = request.get_json()
+    conn = sqlite3.connect("cars.db")
+    cmd = conn.cursor()
+
+    cmd.execute("""
+    UPDATE customer
+    SET Name = ?, Phone = ?, Email = ?, Driving_license = ?
+    WHERE Customer_ID = ?
+    """,
+    (
+        req["name"],
+        req["cust_phone"],
+        req["email"],
+        req["driving_license"],
+        cust_id
+    ))
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Customer Updated Successfully"})
+
+
 @app.route("/add_employee", methods=["POST"])
 def add_employee():
     req = request.get_json()
@@ -111,6 +148,8 @@ def add_employee():
     conn.close()
 
     return jsonify({"message": "Employee Added Successfully"})
+
+
 
 @app.route("/add_booking", methods=["POST"])
 def add_booking():
