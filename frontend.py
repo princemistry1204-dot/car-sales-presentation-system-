@@ -103,7 +103,6 @@ if setting == "Cars":
         st.success(res.json()["message"])
         
 
-
     st.subheader("Cars List")
 
     response = requests.get("http://127.0.0.1:5000/get_cars")
