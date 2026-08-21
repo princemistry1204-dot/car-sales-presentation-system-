@@ -1,16 +1,17 @@
 import create as cr
 import inputs
 import streamlit as st
-import page_layout as pl
+import page_layout
 
+layout, sidebar= page_layout.layout(),page_layout.sidebar()
 
 # =========================================================
 # PAGE CONFIG
 # =========================================================
 
 st.set_page_config(
-    page_title="AutoSphere",
-    page_icon="🚗",
+    page_title="AutoDrive | Management System",
+    page_icon="🚘",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -22,27 +23,127 @@ st.set_page_config(
 
 cr.create_tables()
 
-
-# =========================================================
-# CUSTOM CSS
-# =========================================================
-layout = pl.layout()
-
-
-# =========================================================
-# SIDEBAR
-# =========================================================
-
-sidebar = pl.sidebar()
-
 layout, setting = inputs.page_config()
 
+# =========================================================
+# MAIN HERO
+# =========================================================
+
+st.html("""
+<div class="hero">
+
+    <div class="hero-tag">
+        AUTOMOTIVE MANAGEMENT
+    </div>
+
+    <div class="hero-title">
+        Drive Your Business Forward.
+    </div>
+
+    <div class="hero-description">
+        Manage your vehicle inventory, customers, employees,
+        bookings and payments from one centralized system.
+    </div>
+
+</div>
+""")
+
 
 # =========================================================
-# HERO SECTION
+# DASHBOARD QUICK STATS
 # =========================================================
 
-hero = pl.HeroSection()
+if setting == "Dashboard":
+
+    st.html(f"""
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🚘
+            </div>
+
+            <div class="stat-label">
+                Total Sold Vehicles
+            </div>
+
+            <div class="stat-value">
+                {inputs.get_total_vehicles()}
+            </div>
+
+            <div class="stat-status">
+                ● Fleet Active
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👥
+            </div>
+
+            <div class="stat-label">
+                Customers
+            </div>
+
+            <div class="stat-value">
+                358
+            </div>
+
+            <div class="stat-status">
+                ● Customer Base
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <div class="stat-label">
+                Bookings
+            </div>
+
+            <div class="stat-value">
+                87
+            </div>
+
+            <div class="stat-status">
+                ● Active Bookings
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                💰
+            </div>
+
+            <div class="stat-label">
+                Revenue
+            </div>
+
+            <div class="stat-value">
+                ₹4.8L
+            </div>
+
+            <div class="stat-status">
+                ● Current Revenue
+            </div>
+
+        </div>
+
+    </div>
+    """)
+
 
 # =========================================================
 # CARS
@@ -50,15 +151,42 @@ hero = pl.HeroSection()
 
 if setting == "Cars":
 
-    st.title("🚗 Cars Information")
+    st.html("""
+        <div class="stats">
 
-    st.markdown(
-        "Manage your available vehicles and car inventory."
-    )
+            <div class="stat-card">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-label">Fleet</div>
+                <div class="stat-value">Active</div>
+                <div class="stat-status">● System Online</div>
+            </div>
 
-    st.divider()
+            <div class="stat-card">
+                <div class="stat-icon">⛽</div>
+                <div class="stat-label">Fuel Types</div>
+                <div class="stat-value">Mixed</div>
+                <div class="stat-status">● Petrol / Diesel / EV</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🛠️</div>
+                <div class="stat-label">Maintenance</div>
+                <div class="stat-value">Ready</div>
+                <div class="stat-status">● No Alerts</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-label">Inventory</div>
+                <div class="stat-value">Live</div>
+                <div class="stat-status">● Database Connected</div>
+            </div>
+
+        </div>
+        """)
 
     inputs.cars_inputs()
+
 
 
 # =========================================================
@@ -67,13 +195,21 @@ if setting == "Cars":
 
 elif setting == "Customer":
 
-    st.title("👤 Customer Information")
+    st.html("""
+    <div class="section-header">
 
-    st.markdown(
-        "Manage customer records and information."
+        <div class="section-line"></div>
+
+        <div class="section-title">
+            Customer Management
+        </div>
+
+    </div>
+    """)
+
+    st.caption(
+        "Manage customer information and records."
     )
-
-    st.divider()
 
     inputs.customer_inputs()
 
@@ -84,13 +220,21 @@ elif setting == "Customer":
 
 elif setting == "Employees":
 
-    st.title("👨‍💼 Employee Information")
+    st.html("""
+    <div class="section-header">
 
-    st.markdown(
-        "Manage your automobile company's employees."
+        <div class="section-line"></div>
+
+        <div class="section-title">
+            Employee Management
+        </div>
+
+    </div>
+    """)
+
+    st.caption(
+        "Manage employees and staff information."
     )
-
-    st.divider()
 
     inputs.employee_inputs()
 
@@ -101,13 +245,21 @@ elif setting == "Employees":
 
 elif setting == "Booking":
 
-    st.title("📅 Booking Information")
+    st.html("""
+    <div class="section-header">
 
-    st.markdown(
+        <div class="section-line"></div>
+
+        <div class="section-title">
+            Booking Management
+        </div>
+
+    </div>
+    """)
+
+    st.caption(
         "Create and manage vehicle bookings."
     )
-
-    st.divider()
 
     inputs.booking_inputs()
 
@@ -118,13 +270,21 @@ elif setting == "Booking":
 
 elif setting == "Payments":
 
-    st.title("💳 Payment Information")
+    st.html("""
+    <div class="section-header">
 
-    st.markdown(
-        "Track customer payments and transactions."
+        <div class="section-line"></div>
+
+        <div class="section-title">
+            Payment Management
+        </div>
+
+    </div>
+    """)
+
+    st.caption(
+        "Track payments and transaction records."
     )
-
-    st.divider()
 
     inputs.payment_inputs()
 
@@ -134,5 +294,17 @@ elif setting == "Payments":
 # =========================================================
 
 elif setting == "Dashboard":
+
+    st.html("""
+    <div class="section-header">
+
+        <div class="section-line"></div>
+
+        <div class="section-title">
+            Business Overview
+        </div>
+
+    </div>
+    """)
 
     inputs.dashboard()

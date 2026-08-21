@@ -21,7 +21,7 @@ def insert_cars():
     conn.commit()
     conn.close()
 
-    return jsonify({"message": "Car Added Successfully"})
+    return jsonify({"message" : "Car Added Successfully"})
 
 def insert_customer():
         req = request.get_json()

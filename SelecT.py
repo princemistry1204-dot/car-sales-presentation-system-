@@ -1,6 +1,7 @@
 import sqlite3 as sql
 from flask import jsonify
 
+
 def connect():
         conn = sql.connect("cars.db")
         cmd = conn.cursor()
@@ -80,3 +81,12 @@ def select_data():
     data = cmd.fetchall()
     
     return jsonify(data)
+
+def total_vehicles():
+    conn , cmd = connect()
+    cmd.execute(" SELECT COUNT(*) FROM cars ")
+    total = cmd.fetchone()[0]
+    conn.close()
+    
+    return jsonify({"total_vehicles": total})
+

@@ -50,6 +50,10 @@ def Get_Payments():
 def select_data():
     return sel.select_data()
 
+@app.route("/total_vehicles")
+def total_vehicles():
+    return sel.total_vehicles()
+
     
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
