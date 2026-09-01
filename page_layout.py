@@ -1248,3 +1248,259 @@ def chart():
     
         </div>
         """)
+    
+def login():
+        # ==========================================
+    # AUTH PAGE CSS
+    # ==========================================
+    st.html("""
+    <style>
+    /* =========================================
+       REMOVE DEFAULT STREAMLIT SPACING & SET THEME
+    ========================================= */
+    .block-container {
+        padding-top: 3rem !important;
+        padding-bottom: 2rem !important;
+        max-width: 1050px !important;
+    }
+
+    /* =========================================
+       BACKGROUND GLOW
+    ========================================= */
+    .auth-background {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+            circle at 50% 15%,
+            rgba(37, 99, 235, 0.12),
+            transparent 45%
+        );
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* =========================================
+       TOP BRAND
+    ========================================= */
+    .brand-section {
+        text-align: center;
+        margin-bottom: 18px;
+        animation: fadeDown 0.6s ease;
+    }
+
+    .brand-logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #2563eb, #172554);
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        box-shadow: 0 10px 30px rgba(37, 99, 235, 0.30);
+        font-size: 30px;
+        animation: carFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes carFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-4px);
+        }
+    }
+
+    .brand-name {
+        margin-top: 10px;
+        color: #f8fafc;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .brand-tagline {
+        margin-top: 3px;
+        color: #64748b;
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: 600;
+    }
+
+    /* =========================================
+       AUTH CONTAINER CARD
+    ========================================= */
+    .st-key-auth_card_container,
+    div[data-testid="stVerticalBlockBorderWrapper"]:has(.auth-heading) {
+        border-radius: 20px !important;
+        background: linear-gradient(
+            145deg,
+            rgba(17, 24, 39, 0.96),
+            rgba(10, 16, 30, 0.98)
+        ) !important;
+        border: 1px solid rgba(59, 130, 246, 0.22) !important;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+        padding: 24px 28px !important;
+        animation: cardEnter 0.6s ease;
+    }
+
+    @keyframes cardEnter {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeDown {
+        from {
+            opacity: 0;
+            transform: translateY(-12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================
+       CARD HEADER
+    ========================================= */
+    .auth-heading {
+        text-align: center;
+        color: #f8fafc;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+
+    .auth-description {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .portal-badge-user {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        color: #60a5fa;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .portal-badge-admin {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(234, 179, 8, 0.15);
+        border: 1px solid rgba(234, 179, 8, 0.35);
+        color: #facc15;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    /* =========================================
+       SECURITY BADGE
+    ========================================= */
+    .security-badge {
+        text-align: center;
+        margin-top: 14px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: rgba(34, 197, 94, 0.06);
+        border: 1px solid rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+        font-size: 11px;
+    }
+
+    /* =========================================
+       STREAMLIT INPUTS
+    ========================================= */
+    div[data-baseweb="input"] {
+        background: #0f172a !important;
+        border: 1px solid rgba(148, 163, 184, 0.2) !important;
+        border-radius: 10px !important;
+        transition: all 0.25s ease !important;
+    }
+
+    div[data-baseweb="input"]:focus-within {
+        border-color: rgba(59, 130, 246, 0.75) !important;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+    }
+
+    div[data-baseweb="input"] input {
+        color: #f8fafc !important;
+    }
+
+    /* =========================================
+       BUTTON
+    ========================================= */
+    .stButton > button {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 700;
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+        color: white;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+        transition: all 0.2s ease;
+    }
+
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.40);
+    }
+
+    /* =========================================
+       TABS
+    ========================================= */
+    button[data-baseweb="tab"] {
+        font-weight: 700;
+        color: #94a3b8 !important;
+        transition: all 0.25s ease;
+    }
+
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #60a5fa !important;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .auth-footer {
+        text-align: center;
+        color: #475569;
+        font-size: 11px;
+        margin-top: 20px;
+        letter-spacing: 0.5px;
+    }
+    </style>
+
+    <div class="auth-background"></div>
+    """)
+
+    # ==========================================
+    # BRAND
+    # ==========================================
+    st.html("""
+    <div class="brand-section">
+        <div class="brand-logo">🚘</div>
+        <div class="brand-name">AutoDrive</div>
+        <div class="brand-tagline">AUTOMOBILE MANAGEMENT SYSTEM</div>
+    </div>
+    """)
