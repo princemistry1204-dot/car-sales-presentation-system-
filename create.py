@@ -11,6 +11,7 @@ def create_tables():
         Model TEXT,
         Year INTEGER,
         Fuel_Type TEXT,
+        Price REAL,
         Status TEXT
     )
     """)
@@ -68,6 +69,15 @@ def create_tables():
             role TEXT NOT NULL DEFAULT 'user'
         )
     """)
+
+    # Check and add Price column if missing in existing cars table
+    cmd.execute("PRAGMA table_info(cars)")
+    car_columns = [col[1] for col in cmd.fetchall()]
+    if "Price" not in car_columns:
+        try:
+            cmd.execute("ALTER TABLE cars ADD COLUMN Price REAL DEFAULT 0.0")
+        except Exception:
+            pass
 
     # Check and add role column if missing in existing database
     cmd.execute("PRAGMA table_info(users)")
@@ -134,18 +144,18 @@ def create_tables():
     cmd.execute("SELECT COUNT(*) FROM cars")
     if cmd.fetchone()[0] == 0:
         sample_cars = [
-            ("Tesla", "Model S Plaid", 2024, "Electric", "Available"),
-            ("BMW", "M4 Competition", 2023, "Petrol", "Sold"),
-            ("Mercedes-Benz", "AMG GT", 2024, "Petrol", "Available"),
-            ("Audi", "RS e-tron GT", 2024, "Electric", "Sold"),
-            ("Porsche", "911 Carrera S", 2023, "Petrol", "Available"),
-            ("Toyota", "Supra GR", 2023, "Petrol", "Available"),
-            ("Ford", "Mustang Mach-E", 2024, "Electric", "Available"),
-            ("Hyundai", "Ioniq 5", 2024, "Electric", "Available")
+            ("Tesla", "Model S Plaid", 2024, "Electric", 139990.0, "Available"),
+            ("BMW", "M4 Competition", 2023, "Petrol", 78000.0, "Sold"),
+            ("Mercedes-Benz", "AMG GT", 2024, "Petrol", 155000.0, "Available"),
+            ("Audi", "RS e-tron GT", 2024, "Electric", 140000.0, "Sold"),
+            ("Porsche", "911 Carrera S", 2023, "Petrol", 120000.0, "Available"),
+            ("Toyota", "Supra GR", 2023, "Petrol", 55000.0, "Available"),
+            ("Ford", "Mustang Mach-E", 2024, "Electric", 45000.0, "Available"),
+            ("Hyundai", "Ioniq 5", 2024, "Electric", 42000.0, "Available")
         ]
         cmd.executemany("""
-            INSERT INTO cars (Brand, Model, Year, Fuel_Type, Status)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO cars (Brand, Model, Year, Fuel_Type, Price, Status)
+            VALUES (?, ?, ?, ?, ?, ?)
         """, sample_cars)
 
     # Seed sample customer, employee, booking, payment if customer is empty

@@ -12,13 +12,14 @@ def update_cars():
     conn, cmd = connect()
     cmd.execute("""
         UPDATE cars
-        SET Brand = ?, Model = ?, Year = ?, Fuel_Type = ?, Status = ?
+        SET Brand = ?, Model = ?, Year = ?, Fuel_Type = ?, Price = ?, Status = ?
         WHERE Car_ID = ?
     """, (
         req.get("brand"),
         req.get("model"),
         req.get("year"),
         req.get("fuel_type"),
+        req.get("price"),
         req.get("status"),
         car_id
     ))

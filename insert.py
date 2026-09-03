@@ -9,14 +9,15 @@ def insert_cars():
     conn , cmd = connect()
 
     cmd.execute("""
-    INSERT INTO cars (Brand, Model, Year, Fuel_Type, Status)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO cars (Brand, Model, Year, Fuel_Type, Price, Status)
+    VALUES (?, ?, ?, ?, ?, ?)
     """,
     (
         req["brand"],
         req["model"],
         req["year"],
         req["fuel_type"],
+        req.get("price", 0.0),
         req["status"]
     ))
 

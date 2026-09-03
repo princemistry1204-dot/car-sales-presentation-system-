@@ -1177,47 +1177,119 @@ def chart():
                     rgba(15,23,42,0.96),
                     rgba(9,14,28,0.98)
                 );
-    
-            border: 1px solid rgba(148,163,184,0.12);
+
+            border: 1px solid rgba(59, 130, 246, 0.2);
             border-radius: 18px;
-    
+
             padding: 8px;
-    
+
             margin-bottom: 20px;
-    
+
             box-shadow:
                 0 12px 35px rgba(0,0,0,0.35),
-                inset 0 1px 0 rgba(255,255,255,0.03);
-    
-            transition: all 0.3s ease;
+                inset 0 1px 0 rgba(255,255,255,0.05);
+
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-    
+
         .chart-card:hover {
-            transform: translateY(-4px);
-    
+            transform: translateY(-6px);
+
             border-color:
-                rgba(59,130,246,0.35);
-    
+                rgba(59,130,246,0.5);
+
             box-shadow:
-                0 18px 45px rgba(0,0,0,0.45),
-                0 0 25px rgba(37,99,235,0.08);
+                0 20px 45px rgba(0,0,0,0.45),
+                0 0 25px rgba(37,99,235,0.15);
         }
-    
+
         .chart-title {
             padding: 12px 18px 0px 18px;
-    
+
             color: #e2e8f0;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
+            letter-spacing: 0.5px;
         }
-    
+
         .chart-description {
             padding: 4px 18px;
-    
+
             color: #64748b;
             font-size: 12px;
         }
-    
+
+        /* =====================================================
+        MODEL ACCURACY DESIGN
+        ===================================================== */
+
+        .accuracy-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15,23,42,0.98),
+                    rgba(9,14,28,0.99)
+                );
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            animation: accuracyEnter 0.8s ease-out;
+        }
+
+        @keyframes accuracyEnter {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .accuracy-label {
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .accuracy-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .accuracy-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .accuracy-bar-fill {
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #60a5fa,
+                #3b82f6
+            );
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            animation: barGlow 3s linear infinite;
+        }
+
+        @keyframes barGlow {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; filter: brightness(1.2); }
+            100% { opacity: 0.8; }
+        }
+
         </style>
         """)
     

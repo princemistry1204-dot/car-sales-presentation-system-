@@ -5,6 +5,8 @@ import delete as delt
 import SelecT as sel
 from flask import Flask, jsonify, request
 import create as cr
+import ml_predictor as mlp
+
 
 app = Flask(__name__)
 cr.create_tables()
@@ -139,7 +141,40 @@ def delete_payment():
 # SYSTEM METRICS & COMBINED DATA
 # ==========================================
 
+@app.route("/predict_all_cars", methods=["GET"])
+def predict_all_cars():
+    try:
+        results = mlp.predict_all_cars_demand()
+        return jsonify(results)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/predict_sales", methods=["POST"])
+
+def predict_sales():
+    try:
+        data = request.get_json()
+        # Ensure all required fields are present, provide defaults if not
+        car_features = {
+            "Brand": data.get("brand", "Unknown"),
+            "Model": data.get("model", "Unknown"),
+            "Year": int(data.get("year", 2024)),
+            "Fuel_Type": data.get("fuel_type", "Petrol"),
+            "Price": float(data.get("price", 0.0)),
+            "historical_bookings": int(data.get("historical_bookings", 0)),
+            "cancellations": int(data.get("cancellations", 0)),
+            "avg_booking_amount": float(data.get("avg_booking_amount", 0.0))
+        }
+
+        prediction_result = mlp.predict_demand(car_features)
+        return jsonify(prediction_result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/select")
+
 def select_data():
     return sel.select_data()
 

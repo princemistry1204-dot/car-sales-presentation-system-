@@ -81,3 +81,5 @@ elif setting == "🏎️ Showroom Fleet":
 
 elif setting == "📊 Showroom Performance":
     inputs.buyer_showroom_performance()
+elif setting == "AI Prediction Center":
+    inputs.prediction_center()

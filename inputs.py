@@ -2,6 +2,8 @@ import streamlit as st
 import requests
 import pandas as pd
 import plotly.express as px
+import datetime
+
 
 def page_config():
 
@@ -58,6 +60,92 @@ def page_config():
 
     return setting
 
+def show_demand_forecast():
+    st.html("""
+    <div class="section-header">
+        <div class="section-line"></div>
+        <div class="section-title">🔮 Future Demand Forecast</div>
+    </div>
+    """)
+
+    try:
+        res = requests.get("http://127.0.0.1:5000/predict_all_cars", timeout=10)
+        if res.status_code == 200:
+            predictions = res.json()
+            if predictions:
+                df = pd.DataFrame(predictions)
+                
+                # Group by Brand + Model to handle duplicates and aggregate percentages
+                df_grouped = df.groupby(['brand', 'model']).agg({
+                    'percentage': 'mean',  # Take average percentage for duplicates
+                    'accuracy': 'first'    # Take first accuracy value
+                }).reset_index()
+                
+                df_grouped = df_grouped.sort_values(by="percentage", ascending=False)
+                df_grouped["Car"] = df_grouped["brand"] + " " + df_grouped["model"]
+
+                accuracy = df_grouped["accuracy"].iloc[0]
+
+                # BEAUTIFIED ACCURACY CARD
+                st.markdown(f"""
+                <div class="stat-card" style="display: inline-block; min-width: 200px; border: 1px solid rgba(59, 130, 246, 0.3); background: linear-gradient(145deg, #111827, #0b111c);">
+                    <div class="stat-label" style="color: #60a5fa;">Model Precision</div>
+                    <div class="stat-value" style="color: #ffffff; font-size: 24px;">{accuracy:.2%} Accuracy</div>
+                </div>
+                """, unsafe_allow_html=True)
+                st.write("")
+
+                # IMPROVED CHART DESIGN
+                fig = px.bar(
+                    df_grouped,
+                    x="Car",
+                    y="percentage",
+                    text="percentage",
+                    color="percentage",
+                    color_continuous_scale="Blues",
+                    labels={"percentage": "Probability of Sale (%)", "Car": "Vehicle"},
+                )
+
+                fig.update_layout(
+                    template="plotly_dark",
+                    height=450,
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    font=dict(family="Inter, Arial", color="#cbd5e1"),
+                    margin=dict(l=20, r=20, t=40, b=20),
+                    xaxis=dict(
+                        title="Vehicle Model",
+                        showgrid=False,
+                        tickangle=-45
+                    ),
+                    yaxis=dict(
+                        title="Sale Probability (%)",
+                        range=[0, 110],
+                        showgrid=True,
+                        gridcolor="rgba(148,163,184,0.1)"
+                    ),
+                    coloraxis_showscale=False
+                )
+
+                fig.update_traces(
+                    marker=dict(
+                        line=dict(width=1, color='rgba(59, 130, 246, 0.5)')
+                    ),
+                    texttemplate='%{text:.1f}%',
+                    textposition='outside',
+                    cliponaxis=False,
+                    hovertemplate="<b>%{x}</b><br>Probability: %{y:.1f}%<extra></extra>"
+                )
+
+                st.html('<div class="chart-card" style="padding: 20px; background: rgba(15, 23, 42, 0.8); border-radius: 20px; border: 1px solid #1e293b;"></div>')
+                st.plotly_chart(fig, use_container_width=True)
+            else:
+                st.info("No vehicle demand data available.")
+        else:
+            st.error("Could not fetch demand predictions.")
+    except Exception as e:
+        st.error(f"Prediction Error: {e}")
+
 def cars_inputs():
     tab_add, tab_update, tab_delete, tab_view = st.tabs([
         "➕ Add Car",
@@ -76,8 +164,9 @@ def cars_inputs():
                 model = st.text_input("Model", placeholder="e.g. Model S, M4")
                 year = st.number_input("Year", min_value=1990, max_value=2030, value=2024, step=1)
             with col2:
-                fuel_type = st.selectbox("Fuel Type", ["Petrol", "Diesel", "Electric", "Hybrid"])
+                fuel_type = st.selectbox("Fuel_Type", ["Petrol", "Diesel", "Electric", "Hybrid"])
                 status = st.selectbox("Status", ["Available", "Sold", "Reserved", "Under Service"])
+                price = st.number_input("Price ($)", min_value=0.0, value=50000.0, step=1000.0)
 
             add_btn = st.form_submit_button("➕ Add Vehicle", use_container_width=True)
             if add_btn:
@@ -89,7 +178,8 @@ def cars_inputs():
                         "model": model.strip(),
                         "year": int(year),
                         "fuel_type": fuel_type,
-                        "status": status
+                        "status": status,
+                        "price": float(price)
                     }
                     try:
                         res = requests.post("http://127.0.0.1:5000/add_car", json=car_data, timeout=10)
@@ -102,8 +192,9 @@ def cars_inputs():
     try:
         response = requests.get("http://127.0.0.1:5000/get_cars", timeout=10)
         cars = response.json()
-        df = pd.DataFrame(cars, columns=["Car ID", "Brand", "Model", "Year", "FuelType", "Status"])
-    except Exception:
+        df = pd.DataFrame(cars, columns=["Car ID", "Brand", "Model", "Year", "Fuel_Type", "Price", "Status"])
+    except Exception as e:
+        st.error(f"Error fetching cars: {e}")
         df = pd.DataFrame()
 
     # 2. UPDATE CAR
@@ -122,12 +213,13 @@ def cars_inputs():
                     u_year = st.number_input("Year", min_value=1990, max_value=2030, value=int(selected_car["Year"]), step=1)
                 with col2:
                     fuel_opts = ["Petrol", "Diesel", "Electric", "Hybrid"]
-                    fuel_idx = fuel_opts.index(selected_car["FuelType"]) if selected_car["FuelType"] in fuel_opts else 0
+                    fuel_idx = fuel_opts.index(selected_car["Fuel_Type"]) if selected_car["Fuel_Type"] in fuel_opts else 0
                     u_fuel_type = st.selectbox("Fuel Type", fuel_opts, index=fuel_idx)
 
                     status_opts = ["Available", "Sold", "Reserved", "Under Service"]
                     status_idx = status_opts.index(selected_car["Status"]) if selected_car["Status"] in status_opts else 0
                     u_status = st.selectbox("Status", status_opts, index=status_idx)
+                    u_price = st.number_input("Price ($)", min_value=0.0, value=float(selected_car.get("price", 0.0)), step=1000.0)
 
                 upd_btn = st.form_submit_button("💾 Save Changes", use_container_width=True)
                 if upd_btn:
@@ -137,7 +229,8 @@ def cars_inputs():
                         "model": u_model.strip(),
                         "year": int(u_year),
                         "fuel_type": u_fuel_type,
-                        "status": u_status
+                        "status": u_status,
+                        "price": float(u_price)
                     }
                     try:
                         res = requests.post("http://127.0.0.1:5000/update_car", json=upd_data, timeout=10)
@@ -947,6 +1040,9 @@ def dashboard():
         hide_index=True,
         use_container_width=True
     )
+
+    st.write("")
+    show_demand_forecast()
     
 def get_total_vehicles():
     total_vehicles = requests.get("http://127.0.0.1:5000/total_vehicles")
@@ -1043,7 +1139,7 @@ def buyer_showroom_cars():
     if cars:
         df = pd.DataFrame(
             cars,
-            columns=["Car ID", "Brand", "Model", "Year", "Fuel Type", "Status"]
+            columns=["Car ID", "Brand", "Model", "Year", "Fuel Type", "Price", "Status"]
         )
 
         col1, col2 = st.columns(2)
@@ -1170,4 +1266,7 @@ def buyer_showroom_performance():
         )
         fig_status.update_layout(template="plotly_dark", height=350, showlegend=False)
         st.plotly_chart(fig_status, use_container_width=True)
+
+    st.write("")
+    show_demand_forecast()
 
