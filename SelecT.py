@@ -9,7 +9,7 @@ def connect():
 
 def cars():
         conn , cmd = connect()
-        cmd.execute(" SELECT * FROM cars ")
+        cmd.execute(" SELECT Car_ID, Brand, Model, Year, Fuel_Type, Status, Price FROM cars ")
         data = cmd.fetchall()
         cmd.close()
         

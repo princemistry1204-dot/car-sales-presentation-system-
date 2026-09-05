@@ -1,1578 +1,1077 @@
 import streamlit as st
+import pandas as pd
+
 def layout():
     # =========================================================
-    # CUSTOM UI / CSS
+    # LOVABLE DESIGN SYSTEM (AUTODRIVE SALES INTELLIGENCE)
+    # Deep carbon backgrounds, electric-blue accents, amber signal
     # =========================================================
 
     st.html("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   GLOBAL
+   DESIGN TOKENS (FROM LOVABLE STYLES.CSS)
 ========================================================= */
+:root {
+    --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 
-.stApp {
-    background:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(37, 99, 235, 0.14),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 10% 80%,
-            rgba(14, 165, 233, 0.08),
-            transparent 25%
-        ),
-        #070a10;
+    --radius: 0.875rem;
+    --radius-sm: 0.625rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.125rem;
 
-    color: #f8fafc;
+    --background: #0e131f;
+    --foreground: #f8fafc;
+    --surface: #141c2b;
+    --surface-2: #1c2638;
+    --card: #141c2b;
+    --card-foreground: #f8fafc;
+
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --primary-glow: #38bdf8;
+
+    --secondary: #1c2638;
+    --secondary-foreground: #f1f5f9;
+
+    --muted: rgba(255, 255, 255, 0.05);
+    --muted-foreground: #94a3b8;
+
+    --accent: #f59e0b;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --destructive: #ef4444;
+
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(59, 130, 246, 0.4);
+
+    --gradient-primary: linear-gradient(135deg, #3b82f6, #38bdf8);
+    --gradient-surface: linear-gradient(160deg, rgba(28, 38, 56, 0.75), rgba(20, 28, 43, 0.88));
+    --gradient-halo: radial-gradient(900px 480px at 15% -10%, rgba(59, 130, 246, 0.18), transparent 70%);
+    --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 18px 40px -32px rgba(0, 0, 0, 0.9);
+    --shadow-elegant: 0 24px 60px -28px rgba(59, 130, 246, 0.35);
 }
 
-
 /* =========================================================
-   ANIMATED BACKGROUND GRID
+   GLOBAL RESET & TYPOGRAPHY
 ========================================================= */
+html, body, [class*="css"] {
+    font-family: var(--font-sans) !important;
+    -webkit-font-smoothing: antialiased;
+}
 
+h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display) !important;
+    letter-spacing: -0.02em;
+}
+
+.stApp {
+    background: var(--gradient-halo), var(--background) !important;
+    color: var(--foreground) !important;
+}
+
+/* Subtle Geometric Grid Background */
 .stApp::before {
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
     opacity: 0.035;
-
     background-image:
-        linear-gradient(#64748b 1px, transparent 1px),
-        linear-gradient(90deg, #64748b 1px, transparent 1px);
-
-    background-size: 45px 45px;
-
-    animation: gridMove 18s linear infinite;
-
+        linear-gradient(to right, #ffffff 1px, transparent 1px),
+        linear-gradient(to bottom, #ffffff 1px, transparent 1px);
+    background-size: 56px 56px;
     z-index: 0;
 }
 
-
-@keyframes gridMove {
-
-    from {
-        background-position: 0 0;
-    }
-
-    to {
-        background-position: 45px 45px;
-    }
-
-}
-
-
-/* =========================================================
-   PAGE ENTRANCE
-========================================================= */
-
 .main .block-container {
-    animation: pageEnter 0.7s ease-out;
+    padding-top: 2rem !important;
+    padding-bottom: 3.5rem !important;
+    max-width: 1320px !important;
+    animation: pageEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 
 @keyframes pageEnter {
-
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(12px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
-
 /* =========================================================
-   SIDEBAR
+   SIDEBAR (MATCHING LOVABLE APPSHELL)
 ========================================================= */
-
 section[data-testid="stSidebar"] {
-
-    background:
-        radial-gradient(
-            circle at 50% 15%,
-            rgba(37, 99, 235, 0.10),
-            transparent 28%
-        ),
-        #090d14;
-
-    border-right: 1px solid #1e293b;
+    background: #0f1523 !important;
+    border-right: 1px solid var(--border) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
 }
-
-
-/* =========================================================
-   SIDEBAR BRAND
-========================================================= */
 
 .brand-box {
-    padding: 18px 8px 28px;
-
-    text-align: center;
-}
-
-
-.brand-logo {
-
-    width: 68px;
-    height: 68px;
-
-    margin: auto;
-
+    padding: 12px 6px 18px;
     display: flex;
-
     align-items: center;
-    justify-content: center;
-
-    border-radius: 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #2563eb,
-            #172554
-        );
-
-    border: 1px solid rgba(96,165,250,0.35);
-
-    box-shadow:
-        0 0 0 5px rgba(37,99,235,0.04),
-        0 10px 35px rgba(37,99,235,0.30);
-
-    font-size: 34px;
-
-    animation: logoFloat 3s ease-in-out infinite;
+    gap: 14px;
 }
 
-
-@keyframes logoFloat {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
-
+.brand-logo-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    font-size: 22px;
+    box-shadow: 0 8px 24px -4px rgba(59, 130, 246, 0.45);
+    flex-shrink: 0;
 }
 
+.brand-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
 
 .brand-name {
-
-    margin-top: 14px;
-
-    font-size: 23px;
-
-    font-weight: 800;
-
-    color: #f8fafc;
+    font-family: var(--font-display) !important;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
-
 
 .brand-subtitle {
-
-    margin-top: 4px;
-
-    font-size: 10px;
-
-    color: #64748b;
-
-    letter-spacing: 1.2px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 3px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
 }
 
-
-/* =========================================================
-   SIDEBAR RADIO NAVIGATION
-========================================================= */
-
-section[data-testid="stSidebar"]
-div[data-testid="stRadio"] {
-
-    margin-top: 10px;
+/* Sidebar Navigation Items */
+section[data-testid="stSidebar"] div[data-testid="stRadio"] {
+    margin-top: 14px;
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"] {
-
-    gap: 6px;
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 5px;
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"] label {
-
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
     position: relative;
-
     display: flex !important;
-
     align-items: center;
-
     width: 100%;
-
-    padding: 11px 14px !important;
-
-    margin: 2px 0 !important;
-
-    border-radius: 12px;
-
+    padding: 9px 13px !important;
+    margin: 1px 0 !important;
+    border-radius: 10px;
     background: transparent;
-
     border: 1px solid transparent;
-
     cursor: pointer;
-
-    transition:
-        all 0.25s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label > div:first-child {
-
+section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
     display: none !important;
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label p {
-
+section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     margin: 0 !important;
-
-    color: #7f8da3 !important;
-
-    font-size: 14px !important;
-
-    font-weight: 550 !important;
-
-    transition: all 0.25s ease;
+    color: #94a3b8 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease;
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label:hover {
-
-    transform: translateX(5px);
-
-    background:
-        rgba(37,99,235,0.07);
-
-    border-color:
-        rgba(37,99,235,0.12);
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateX(3px);
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label:hover p {
-
-    color: #e2e8f0 !important;
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover p {
+    color: #f1f5f9 !important;
 }
 
-
-/* ACTIVE */
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label:has(input:checked) {
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(37,99,235,0.20),
-            rgba(37,99,235,0.04)
-        );
-
-    border-color:
-        rgba(59,130,246,0.22);
-
-    box-shadow:
-        inset 3px 0 #3b82f6,
-        0 5px 20px rgba(37,99,235,0.08);
+/* Active Nav Item */
+section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    box-shadow: inset 3px 0 0 #3b82f6;
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label:has(input:checked) p {
-
-    color: white !important;
-
-    font-weight: 700 !important;
+section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p {
+    color: #ffffff !important;
+    font-weight: 600 !important;
 }
 
-
-section[data-testid="stSidebar"]
-div[role="radiogroup"]
-label:has(input:checked)::after {
-
+section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)::after {
     content: "";
-
     position: absolute;
-
-    right: 14px;
-
+    right: 12px;
     width: 6px;
     height: 6px;
-
     border-radius: 50%;
-
-    background: #60a5fa;
-
-    box-shadow:
-        0 0 12px #3b82f6;
-
-    animation: pulseDot 1.8s infinite;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
 }
 
-
-@keyframes pulseDot {
-
-    0%, 100% {
-        box-shadow: 0 0 5px #3b82f6;
-    }
-
-    50% {
-        box-shadow: 0 0 15px #60a5fa;
-    }
-
+/* Sidebar User Info Card */
+.sidebar-user-panel {
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 20px;
+    box-shadow: var(--shadow-card);
 }
 
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-
-    position: relative;
-
-    overflow: hidden;
-
-    min-height: 240px;
-
-    padding: 42px;
-
-    border-radius: 28px;
-
-    border: 1px solid #1e293b;
-
-    background:
-
-        radial-gradient(
-            circle at 85% 50%,
-            rgba(37,99,235,0.20),
-            transparent 30%
-        ),
-
-        linear-gradient(
-            110deg,
-            #111827,
-            #0c1320 60%,
-            #101d35
-        );
-
-    box-shadow:
-        0 25px 60px rgba(0,0,0,0.35);
-
-    margin-bottom: 32px;
-
-    animation: heroEnter 0.8s ease-out;
-}
-
-
-@keyframes heroEnter {
-
-    from {
-        opacity: 0;
-        transform: translateY(-15px) scale(0.98);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-
-}
-
-
-/* Hero blue glow */
-
-.hero::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 300px;
-    height: 300px;
-
-    right: -100px;
-    top: -130px;
-
-    border-radius: 50%;
-
-    background: #2563eb;
-
-    filter: blur(90px);
-
-    opacity: 0.15;
-
-    animation: glowMove 5s ease-in-out infinite;
-}
-
-
-@keyframes glowMove {
-
-    0%, 100% {
-        transform: translate(0,0);
-    }
-
-    50% {
-        transform: translate(-45px,35px);
-    }
-
-}
-
-
-/* Animated car */
-
-.hero::after {
-
-    content: "🚘";
-
-    position: absolute;
-
-    right: 55px;
-    bottom: 22px;
-
-    font-size: 115px;
-
-    opacity: 0.13;
-
-    filter: grayscale(20%);
-
-    animation: carFloat 4s ease-in-out infinite;
-}
-
-
-@keyframes carFloat {
-
-    0%, 100% {
-        transform: translateY(0) rotate(-2deg);
-    }
-
-    50% {
-        transform: translateY(-12px) rotate(2deg);
-    }
-
-}
-
-
-.hero-tag {
-
-    position: relative;
-
-    display: inline-block;
-
-    padding: 6px 13px;
-
-    border-radius: 20px;
-
-    background:
-        rgba(37,99,235,0.10);
-
-    border:
-        1px solid rgba(59,130,246,0.25);
-
-    color: #60a5fa;
-
+.sidebar-user-title {
     font-size: 11px;
-
-    font-weight: 750;
-
-    letter-spacing: 1.3px;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-
-.hero-title {
-
-    position: relative;
-
-    margin-top: 16px;
-
-    font-size: 40px;
-
-    font-weight: 850;
-
+.sidebar-user-name {
+    font-size: 13px;
+    font-weight: 600;
     color: #f8fafc;
-
-    letter-spacing: -1.2px;
+    margin-top: 3px;
 }
-
-
-.hero-description {
-
-    position: relative;
-
-    margin-top: 10px;
-
-    max-width: 680px;
-
-    color: #94a3b8;
-
-    font-size: 15px;
-
-    line-height: 1.7;
-}
-
 
 /* =========================================================
-   STAT CARDS
+   LOVABLE APP HEADER (TITLE, SUBTITLE, LIVE BADGE)
 ========================================================= */
-
-.stats {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
+.lovable-app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 16px;
-
-    margin-bottom: 35px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    animation: pageEnter 0.4s ease-out;
 }
 
-
-.stat-card {
-
-    position: relative;
-
-    overflow: hidden;
-
-    padding: 23px;
-
-    min-height: 145px;
-
-    border-radius: 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #111827,
-            #0b111c
-        );
-
-    border:
-        1px solid #1e293b;
-
-    box-shadow:
-        0 12px 30px rgba(0,0,0,0.25);
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+.lovable-header-title {
+    font-family: var(--font-display) !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #f8fafc !important;
+    margin: 0 !important;
+    letter-spacing: -0.02em;
 }
 
+.lovable-header-subtitle {
+    font-size: 13.5px !important;
+    color: var(--muted-foreground) !important;
+    margin: 4px 0 0 0 !important;
+}
 
-.stat-card::after {
+.lovable-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
 
-    content: "";
-
-    position: absolute;
-
-    width: 80px;
-    height: 80px;
-
-    right: -30px;
-    bottom: -30px;
-
+.lovable-live-badge .live-dot {
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-
-    background: #2563eb;
-
-    filter: blur(35px);
-
-    opacity: 0.10;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: livePulse 2s infinite;
 }
 
-
-.stat-card:hover {
-
-    transform:
-        translateY(-7px);
-
-    border-color:
-        rgba(59,130,246,0.35);
-
-    box-shadow:
-        0 20px 45px rgba(0,0,0,0.35),
-        0 0 20px rgba(37,99,235,0.07);
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
 }
 
-
-.stat-icon {
-
-    font-size: 25px;
-
-    margin-bottom: 13px;
-
-    animation:
-        iconFloat 3s ease-in-out infinite;
+/* =========================================================
+   LOVABLE STAT CARDS (PANEL WITH ACCENT BOTTOM LINE)
+========================================================= */
+.lovable-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
-
-@keyframes iconFloat {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-3px);
-    }
-
+.lovable-stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: var(--radius-xl);
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.lovable-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-elegant);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
 
 .stat-label {
-
-    color: #64748b;
-
     font-size: 11px;
-
     text-transform: uppercase;
-
-    letter-spacing: 0.8px;
+    letter-spacing: 0.14em;
+    color: var(--muted-foreground);
+    font-weight: 600;
 }
-
 
 .stat-value {
-
-    margin-top: 5px;
-
+    font-family: var(--font-display) !important;
+    font-size: 26px;
+    font-weight: 700;
     color: #f8fafc;
-
-    font-size: 29px;
-
-    font-weight: 800;
+    margin: 8px 0 2px 0;
+    letter-spacing: -0.02em;
 }
 
-
-.stat-status {
-
-    margin-top: 7px;
-
-    color: #22c55e;
-
-    font-size: 11px;
+.stat-delta {
+    font-size: 12px;
+    color: #34d399;
+    font-weight: 500;
 }
 
+.stat-delta-muted {
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+.stat-icon-badge {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 20px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.stat-card-bottom-line {
+    position: absolute;
+    inset-x: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    opacity: 0.7;
+}
 
 /* =========================================================
-   SECTION TITLE
+   STATUS PILLS (EXACT MATCH WITH LOVABLE STATCARD.TSX)
 ========================================================= */
-
-.section-header {
-
-    display: flex;
-
+.status-pill {
+    display: inline-flex;
     align-items: center;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
 
+.pill-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.pill-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.pill-primary {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.pill-destructive {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* =========================================================
+   PANELS & CONTAINERS (MATCHING LOVABLE @UTILITY PANEL)
+========================================================= */
+.panel {
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.panel-title {
+    font-family: var(--font-display) !important;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+}
+
+.panel-subtitle {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin: 2px 0 0 0;
+}
+
+/* =========================================================
+   LOVABLE VEHICLE CARD (MATCHING CARS.TSX)
+========================================================= */
+.lovable-car-card {
+    position: relative;
+    padding: 20px;
+    border-radius: var(--radius-xl);
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lovable-car-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+}
+
+.car-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.car-brand {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted-foreground);
+    font-weight: 600;
+}
+
+.car-model {
+    font-family: var(--font-display) !important;
+    font-size: 18px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 8px 0 3px 0;
+}
+
+.car-meta {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin: 0;
+}
+
+.car-price {
+    font-family: var(--font-display) !important;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 16px 0 0 0;
+}
+
+/* =========================================================
+   LOVABLE AI PREDICTION CARD (MATCHING PREDICTIONS.TSX)
+========================================================= */
+.lovable-prediction-card {
+    position: relative;
+    padding: 22px;
+    border-radius: var(--radius-xl);
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lovable-prediction-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+}
+
+.pred-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 12px;
-
-    margin: 28px 0 14px;
 }
 
-
-.section-line {
-
-    width: 4px;
-
-    height: 27px;
-
-    border-radius: 10px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #60a5fa,
-            #2563eb
-        );
-
-    box-shadow:
-        0 0 12px rgba(59,130,246,0.45);
+.pred-brand {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted-foreground);
+    font-weight: 600;
+    margin: 0;
 }
 
+.pred-model {
+    font-family: var(--font-display) !important;
+    font-size: 17px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 4px 0 0 0;
+}
 
-.section-title {
+.pred-demand-pill {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
 
-    font-size: 21px;
+.pred-demand-high {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
 
-    font-weight: 750;
+.pred-demand-medium {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
 
+.pred-demand-low {
+    background: rgba(59, 130, 246, 0.18);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.pred-count {
+    font-family: var(--font-display) !important;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 16px 0 10px 0;
+}
+
+.pred-count-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-foreground);
+    margin-left: 4px;
+}
+
+.pred-progress-bg {
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.pred-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 1s ease-in-out;
+}
+
+.pred-progress-fill.pred-demand-high { background: #10b981; }
+.pred-progress-fill.pred-demand-medium { background: #f59e0b; }
+.pred-progress-fill.pred-demand-low { background: #3b82f6; }
+
+.pred-recommendation {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+    margin: 0;
+}
+
+/* =========================================================
+   TABLES (MATCHING DATATABLE.TSX)
+========================================================= */
+.lovable-table-wrapper {
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 24px;
+}
+
+.lovable-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.lovable-table-title {
+    font-size: 14px;
+    font-weight: 600;
     color: #f8fafc;
 }
 
+.lovable-table-count {
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+.lovable-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.lovable-table th {
+    background: var(--surface-2);
+    color: var(--muted-foreground);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.lovable-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    color: #e2e8f0;
+}
+
+.lovable-table tr:last-child td {
+    border-bottom: none;
+}
+
+.lovable-table tr:hover td {
+    background: rgba(28, 38, 56, 0.45);
+}
+
+.font-mono-id {
+    font-family: var(--font-mono) !important;
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+/* Streamlit Native DataFrame Styling */
+div[data-testid="stDataFrame"] {
+    border-radius: var(--radius-xl) !important;
+    overflow: hidden !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface) !important;
+    box-shadow: var(--shadow-card) !important;
+}
 
 /* =========================================================
-   INPUTS
+   FORM INPUTS & BUTTONS
 ========================================================= */
-
 .stTextInput input,
 .stNumberInput input,
 .stDateInput input {
-
-    background:
-        #0e1522 !important;
-
-    border:
-        1px solid #263244 !important;
-
-    border-radius:
-        11px !important;
-
-    transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    color: #f8fafc !important;
+    font-size: 13.5px !important;
+    transition: all 0.2s ease !important;
 }
-
 
 .stTextInput input:focus,
 .stNumberInput input:focus,
 .stDateInput input:focus {
-
-    border-color:
-        #3b82f6 !important;
-
-    box-shadow:
-        0 0 0 2px rgba(59,130,246,0.10) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
 }
 
+div[data-baseweb="select"] > div {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    color: #f8fafc !important;
+}
 
-/* =========================================================
-   BUTTON
-========================================================= */
-
+/* Primary Button (Electric Blue Gradient with Glow) */
 .stButton > button {
-
-    position: relative;
-
-    overflow: hidden;
-
-    border-radius: 11px;
-
-    border: 1px solid #2563eb;
-
-    background:
-        linear-gradient(
-            110deg,
-            #2563eb,
-            #1d4ed8,
-            #2563eb
-        );
-
-    background-size: 200% 100%;
-
-    color: white;
-
-    font-weight: 700;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-
-    animation:
-        buttonGradient 4s linear infinite;
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    border: 1px solid rgba(96, 165, 250, 0.3) !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    padding: 10px 18px !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+    transition: all 0.2s ease !important;
 }
-
-
-@keyframes buttonGradient {
-
-    0% {
-        background-position: 0% 50%;
-    }
-
-    100% {
-        background-position: 200% 50%;
-    }
-
-}
-
 
 .stButton > button:hover {
-
-    transform:
-        translateY(-3px);
-
-    box-shadow:
-        0 10px 30px rgba(37,99,235,0.30);
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45) !important;
+    filter: brightness(1.08) !important;
 }
 
-
-/* =========================================================
-   DATAFRAME
-========================================================= */
-
-div[data-testid="stDataFrame"] {
-
-    border-radius: 15px;
-
-    overflow: hidden;
-
-    border: 1px solid #1e293b;
-
-    box-shadow:
-        0 15px 35px rgba(0,0,0,0.20);
+/* Tabs */
+button[data-baseweb="tab"] {
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    color: var(--muted-foreground) !important;
+    border-bottom: 2px solid transparent !important;
+    transition: all 0.2s ease !important;
 }
 
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #38bdf8 !important;
+    border-bottom-color: #38bdf8 !important;
+}
 
-/* =========================================================
-   DIVIDERS
-========================================================= */
-
+/* Dividers */
 hr {
-
-    border-color:
-        #1e293b !important;
-
+    border-color: var(--border) !important;
     opacity: 0.7;
 }
 
-
-/* =========================================================
-   SCROLLBAR
-========================================================= */
-
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-
-    width: 7px;
+    width: 6px;
+    height: 6px;
 }
-
 
 ::-webkit-scrollbar-track {
-
-    background: #080b12;
+    background: var(--background);
 }
-
 
 ::-webkit-scrollbar-thumb {
-
-    background: #263244;
-
-    border-radius: 10px;
+    background: var(--surface-2);
+    border-radius: 9999px;
 }
-
 
 ::-webkit-scrollbar-thumb:hover {
-
-    background: #3b82f6;
+    background: var(--primary);
 }
-
-</style>
 """)
 
-
     # =========================================================
-    # SIDEBAR
+    # SIDEBAR BRAND HEADER
     # =========================================================
-
     with st.sidebar:
-
         st.html("""
         <div class="brand-box">
-
-            <div class="brand-logo">
-                🚘
+            <div class="brand-logo-icon">🚘</div>
+            <div class="brand-text-wrapper">
+                <span class="brand-name">AutoDrive</span>
+                <span class="brand-subtitle">Sales Intelligence</span>
             </div>
-
-            <div class="brand-name">
-                AutoDrive
-            </div>
-
-            <div class="brand-subtitle">
-                VEHICLE MANAGEMENT SYSTEM
-            </div>
-
         </div>
         """)
-
         st.divider()
 
 
 def sidebar():
-    st.html("""
-        <style>
-
-        /* =====================================================
-        SIDEBAR NAVIGATION
-        ===================================================== */
-
-        /* Radio container */
-        section[data-testid="stSidebar"] div[data-testid="stRadio"] {
-            margin-top: 10px;
-        }
-
-
-        /* Radio group */
-        section[data-testid="stSidebar"] div[role="radiogroup"] {
-            gap: 6px;
-        }
-
-
-        /* Each navigation item */
-        section[data-testid="stSidebar"] div[role="radiogroup"] label {
-            position: relative;
-
-            display: flex !important;
-            align-items: center;
-
-            width: 100%;
-
-            padding: 11px 14px !important;
-
-            margin: 2px 0 !important;
-
-            border-radius: 12px;
-
-            background: transparent;
-
-            border: 1px solid transparent;
-
-            cursor: pointer;
-
-            transition:
-                background 0.2s ease,
-                border 0.2s ease,
-                transform 0.2s ease;
-        }
-
-
-        /* Hide the default radio circle */
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label > div:first-child {
-            display: none !important;
-        }
-
-
-        /* Navigation text */
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label p {
-            margin: 0 !important;
-
-            color: #94a3b8 !important;
-
-            font-size: 14px !important;
-
-            font-weight: 550 !important;
-
-            transition: color 0.2s ease;
-        }
-
-
-        /* Hover */
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label:hover {
-            background: rgba(37, 99, 235, 0.08);
-
-            border: 1px solid rgba(37, 99, 235, 0.12);
-
-            transform: translateX(3px);
-        }
-
-
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label:hover p {
-            color: #e2e8f0 !important;
-        }
-
-
-        /* =====================================================
-        ACTIVE RADIO ITEM
-        ===================================================== */
-
-        /* Selected item */
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label:has(input:checked) {
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(37, 99, 235, 0.18),
-                    rgba(37, 99, 235, 0.05)
-                );
-
-            border: 1px solid rgba(37, 99, 235, 0.25);
-
-            box-shadow:
-                inset 3px 0 0 #3b82f6,
-                0 5px 15px rgba(0,0,0,0.15);
-        }
-
-
-        /* Selected text */
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label:has(input:checked) p {
-            color: #ffffff !important;
-
-            font-weight: 700 !important;
-        }
-
-
-        /* =====================================================
-        SMALL ACTIVE DOT
-        ===================================================== */
-
-        section[data-testid="stSidebar"]
-        div[role="radiogroup"]
-        label:has(input:checked)::after {
-            content: "";
-
-            position: absolute;
-
-            right: 14px;
-
-            width: 6px;
-            height: 6px;
-
-            border-radius: 50%;
-
-            background: #3b82f6;
-
-            box-shadow:
-                0 0 10px rgba(59,130,246,0.8);
-        }
-
-
-        /* =====================================================
-        SIDEBAR DIVIDER
-        ===================================================== */
-
-        section[data-testid="stSidebar"] hr {
-            margin: 18px 0;
-
-            border-color: #1e293b !important;
-        }
-
-        </style>
-        """)
-
-# def HeroSection():
-#     st.html("""
-#     <div class="hero">
-#         <div class="hero-title">
-#             🚘 Automobile Management System
-#         </div>
-
-#         <div class="hero-subtitle">
-#             Manage vehicles, customers, employees, bookings
-#             and payments from one powerful dashboard.
-#         </div>
-#     </div>
-#     """)
+    pass
 
 
 def chart():
-    st.html("""
-        <style>
-    
-        /* Dashboard container */
-        .dashboard-wrapper {
-            padding: 10px 0 30px 0;
-            animation: dashboardFade 0.8s ease;
-        }
-    
-        @keyframes dashboardFade {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    
-        /* Dashboard Header */
-        .dashboard-header {
-            padding: 25px 30px;
-            margin-bottom: 25px;
-    
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(15, 23, 42, 0.95),
-                    rgba(10, 15, 30, 0.98)
-                );
-    
-            border: 1px solid rgba(59, 130, 246, 0.25);
-            border-radius: 18px;
-    
-            box-shadow:
-                0 10px 40px rgba(0,0,0,0.35),
-                inset 0 0 30px rgba(37,99,235,0.04);
-    
-            position: relative;
-            overflow: hidden;
-        }
-    
-        .dashboard-header::before {
-            content: "";
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: rgba(37,99,235,0.15);
-            filter: blur(70px);
-            right: -50px;
-            top: -80px;
-        }
-    
-        .dashboard-tag {
-            font-size: 11px;
-            letter-spacing: 3px;
-            color: #60a5fa;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-    
-        .dashboard-title {
-            font-size: 32px;
-            font-weight: 800;
-            color: white;
-            letter-spacing: -1px;
-        }
-    
-        .dashboard-subtitle {
-            color: #94a3b8;
-            margin-top: 7px;
-            font-size: 14px;
-        }
-    
-    
-        /* Chart Card */
-        .chart-card {
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(15,23,42,0.96),
-                    rgba(9,14,28,0.98)
-                );
+    pass
 
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 18px;
 
-            padding: 8px;
-
-            margin-bottom: 20px;
-
-            box-shadow:
-                0 12px 35px rgba(0,0,0,0.35),
-                inset 0 1px 0 rgba(255,255,255,0.05);
-
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .chart-card:hover {
-            transform: translateY(-6px);
-
-            border-color:
-                rgba(59,130,246,0.5);
-
-            box-shadow:
-                0 20px 45px rgba(0,0,0,0.45),
-                0 0 25px rgba(37,99,235,0.15);
-        }
-
-        .chart-title {
-            padding: 12px 18px 0px 18px;
-
-            color: #e2e8f0;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .chart-description {
-            padding: 4px 18px;
-
-            color: #64748b;
-            font-size: 12px;
-        }
-
-        /* =====================================================
-        MODEL ACCURACY DESIGN
-        ===================================================== */
-
-        .accuracy-card {
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(15,23,42,0.98),
-                    rgba(9,14,28,0.99)
-                );
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-            animation: accuracyEnter 0.8s ease-out;
-        }
-
-        @keyframes accuracyEnter {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .accuracy-label {
-            color: #60a5fa;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 10px;
-        }
-
-        .accuracy-value {
-            font-size: 48px;
-            font-weight: 900;
-            color: #ffffff;
-            margin-bottom: 15px;
-            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-        }
-
-        .accuracy-bar-container {
-            width: 100%;
-            height: 12px;
-            background: rgba(30, 41, 59, 0.5);
-            border-radius: 6px;
-            overflow: hidden;
-            position: relative;
-            border: 1px solid rgba(59, 130, 246, 0.1);
-        }
-
-        .accuracy-bar-fill {
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                #2563eb,
-                #60a5fa,
-                #3b82f6
-            );
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
-            border-radius: 6px;
-            transition: width 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-            animation: barGlow 3s linear infinite;
-        }
-
-        @keyframes barGlow {
-            0% { opacity: 0.8; }
-            50% { opacity: 1; filter: brightness(1.2); }
-            100% { opacity: 0.8; }
-        }
-
-        </style>
-        """)
-    
-    
-        # ==============================
-        # DASHBOARD HEADER
-        # ==============================
-    
-    st.html("""
-        <div class="dashboard-wrapper">
-    
-            <div class="dashboard-header">
-    
-                <div class="dashboard-tag">
-                    AUTOMOTIVE MANAGEMENT
-                </div>
-    
-                <div class="dashboard-title">
-                    Business Dashboard
-                </div>
-    
-                <div class="dashboard-subtitle">
-                    Monitor bookings, payments and vehicle activity
-                    from one centralized dashboard.
-                </div>
-    
-            </div>
-    
-        </div>
-        """)
-    
 def login():
-        # ==========================================
-    # AUTH PAGE CSS
-    # ==========================================
+    # =========================================================
+    # LOVABLE LOGIN / AUTH PAGE STYLING (Sync with login.py)
+    # =========================================================
     st.html("""
     <style>
-    /* =========================================
-       REMOVE DEFAULT STREAMLIT SPACING & SET THEME
-    ========================================= */
-    .block-container {
-        padding-top: 3rem !important;
-        padding-bottom: 2rem !important;
-        max-width: 1050px !important;
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap');
+
+    /* Center the main content */
+    .main .block-container {
+        max-width: 500px !important;
+        margin: 0 auto !important;
+        padding-top: 5rem !important;
     }
 
-    /* =========================================
-       BACKGROUND GLOW
-    ========================================= */
-    .auth-background {
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(
-            circle at 50% 15%,
-            rgba(37, 99, 235, 0.12),
-            transparent 45%
-        );
-        pointer-events: none;
-        z-index: -1;
-    }
-
-    /* =========================================
-       TOP BRAND
-    ========================================= */
-    .brand-section {
-        text-align: center;
-        margin-bottom: 18px;
-        animation: fadeDown 0.6s ease;
-    }
-
-    .brand-logo {
-        width: 64px;
-        height: 64px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 18px;
-        background: linear-gradient(145deg, #2563eb, #172554);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        box-shadow: 0 10px 30px rgba(37, 99, 235, 0.30);
-        font-size: 30px;
-        animation: carFloat 3s ease-in-out infinite;
-    }
-
-    @keyframes carFloat {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-4px);
-        }
-    }
-
-    .brand-name {
-        margin-top: 10px;
-        color: #f8fafc;
-        font-size: 24px;
-        font-weight: 800;
-        letter-spacing: -0.5px;
-    }
-
-    .brand-tagline {
-        margin-top: 3px;
-        color: #64748b;
-        font-size: 11px;
-        letter-spacing: 2px;
-        font-weight: 600;
-    }
-
-    /* =========================================
-       AUTH CONTAINER CARD
-    ========================================= */
-    .st-key-auth_card_container,
-    div[data-testid="stVerticalBlockBorderWrapper"]:has(.auth-heading) {
-        border-radius: 20px !important;
-        background: linear-gradient(
-            145deg,
-            rgba(17, 24, 39, 0.96),
-            rgba(10, 16, 30, 0.98)
-        ) !important;
-        border: 1px solid rgba(59, 130, 246, 0.22) !important;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-        padding: 24px 28px !important;
-        animation: cardEnter 0.6s ease;
-    }
-
-    @keyframes cardEnter {
-        from {
-            opacity: 0;
-            transform: translateY(16px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes fadeDown {
-        from {
-            opacity: 0;
-            transform: translateY(-12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* =========================================
-       CARD HEADER
-    ========================================= */
-    .auth-heading {
-        text-align: center;
-        color: #f8fafc;
-        font-size: 22px;
-        font-weight: 800;
-        margin-bottom: 4px;
-    }
-
-    .auth-description {
-        text-align: center;
-        color: #94a3b8;
-        font-size: 13px;
-        margin-bottom: 16px;
-    }
-
-    .portal-badge-user {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 20px;
-        background: rgba(59, 130, 246, 0.15);
-        border: 1px solid rgba(59, 130, 246, 0.35);
-        color: #60a5fa;
-        font-size: 12px;
-        font-weight: 600;
-        margin-bottom: 12px;
-    }
-
-    .portal-badge-admin {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 20px;
-        background: rgba(234, 179, 8, 0.15);
-        border: 1px solid rgba(234, 179, 8, 0.35);
-        color: #facc15;
-        font-size: 12px;
-        font-weight: 600;
-        margin-bottom: 12px;
-    }
-
-    /* =========================================
-       SECURITY BADGE
-    ========================================= */
-    .security-badge {
-        text-align: center;
-        margin-top: 14px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        background: rgba(34, 197, 94, 0.06);
-        border: 1px solid rgba(34, 197, 94, 0.15);
-        color: #4ade80;
-        font-size: 11px;
-    }
-
-    /* =========================================
-       STREAMLIT INPUTS
-    ========================================= */
-    div[data-baseweb="input"] {
+    /* Premium Card Styling */
+    div[data-testid="stVerticalBlock"] > div:has(div.auth-card) {
         background: #0f172a !important;
-        border: 1px solid rgba(148, 163, 184, 0.2) !important;
-        border-radius: 10px !important;
-        transition: all 0.25s ease !important;
+        border: 1px solid #1e293b !important;
+        border-radius: 24px !important;
+        padding: 40px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
     }
 
-    div[data-baseweb="input"]:focus-within {
-        border-color: rgba(59, 130, 246, 0.75) !important;
-        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+    /* Custom Headings */
+    .auth-header h2 {
+        font-family: 'Sora', sans-serif !important;
+        font-size: 24px !important;
+        font-weight: 700 !important;
+        color: #f8fafc !important;
+        text-align: center !important;
+        margin-bottom: 8px !important;
+    }
+    .auth-header p {
+        font-size: 14px !important;
+        color: #94a3b8 !important;
+        text-align: center !important;
+        margin-bottom: 30px !important;
     }
 
-    div[data-baseweb="input"] input {
+    /* Tab Styling Overrides */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px !important;
+        background-color: #1e293b !important;
+        padding: 4px !important;
+        border-radius: 12px !important;
+        justify-content: space-around !important;
+    }
+    .stTabs [data-baseweb="tab"] {
+        background-color: transparent !important;
+        border-radius: 8px !important;
+        color: #94a3b8 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #334155 !important;
         color: #f8fafc !important;
     }
 
-    /* =========================================
-       BUTTON
-    ========================================= */
+    /* Input styling */
+    .stTextInput input {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #334155 !important;
+        border-radius: 10px !important;
+    }
+
+    /* Button Styling */
     .stButton > button {
-        width: 100%;
-        border: none;
-        border-radius: 10px;
-        padding: 10px 16px;
-        font-weight: 700;
-        background: linear-gradient(
-            135deg,
-            #2563eb,
-            #1d4ed8
-        );
-        color: white;
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
-        transition: all 0.2s ease;
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        padding: 0.6rem 1rem !important;
+        transition: all 0.3s ease !important;
     }
-
     .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.40);
+        opacity: 0.9 !important;
+        transform: translateY(-1px) !important;
     }
 
-    /* =========================================
-       TABS
-    ========================================= */
-    button[data-baseweb="tab"] {
-        font-weight: 700;
+    /* Badges */
+    .premium-badge {
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
         color: #94a3b8 !important;
-        transition: all 0.25s ease;
+        padding: 10px !important;
+        border-radius: 12px !important;
+        text-align: center !important;
+        font-size: 12px !important;
+        margin-top: 20px !important;
     }
 
-    button[data-baseweb="tab"][aria-selected="true"] {
-        color: #60a5fa !important;
-    }
-
-    /* =========================================
-       FOOTER
-    ========================================= */
     .auth-footer {
-        text-align: center;
-        color: #475569;
-        font-size: 11px;
-        margin-top: 20px;
-        letter-spacing: 0.5px;
+        text-align: center !important;
+        color: #64748b !important;
+        font-size: 12px !important;
+        margin-top: 30px !important;
+        font-family: 'Sora', sans-serif !important;
     }
     </style>
 
-    <div class="auth-background"></div>
-    """)
-
-    # ==========================================
-    # BRAND
-    # ==========================================
-    st.html("""
-    <div class="brand-section">
-        <div class="brand-logo">🚘</div>
-        <div class="brand-name">AutoDrive</div>
-        <div class="brand-tagline">AUTOMOBILE MANAGEMENT SYSTEM</div>
+    <div class="auth-header">
+        <h2>Welcome to AutoDrive</h2>
+        <p>Access showroom intelligence and customer operations</p>
     </div>
     """)
+
+
+def lovable_header(title: str, subtitle: str, badge_text: str = "Live model R² 0.91"):
+    """
+    Renders the official Lovable AppShell top header with title, subtitle,
+    and the status pill badge.
+    """
+    badge_html = f'''
+        <div class="lovable-live-badge">
+            <span class="live-dot"></span>
+            <span class="live-badge-icon">📊</span>
+            <span>{badge_text}</span>
+        </div>
+    ''' if badge_text else ""
+
+    st.html(f'''
+        <div class="lovable-app-header">
+            <div class="lovable-header-text">
+                <h1 class="lovable-header-title">{title}</h1>
+                <p class="lovable-header-subtitle">{subtitle}</p>
+            </div>
+            {badge_html}
+        </div>
+    ''')
+
+
+def lovable_stat_card(label: str, value: str, delta: str = None, icon: str = "🚗"):
+    """
+    Renders the official Lovable StatCard component.
+    """
+    delta_html = f'<div class="stat-delta">{delta}</div>' if delta else ""
+    st.html(f'''
+        <div class="lovable-stat-card">
+            <div class="stat-card-top">
+                <div class="stat-info">
+                    <p class="stat-label">{label}</p>
+                    <p class="stat-value">{value}</p>
+                    {delta_html}
+                </div>
+                <div class="stat-icon-badge">{icon}</div>
+            </div>
+            <div class="stat-card-bottom-line"></div>
+        </div>
+    ''')
+
+
+def status_pill(status: str) -> str:
+    """
+    Returns HTML for a Lovable status pill badge.
+    """
+    status_lower = str(status).strip().lower()
+    if status_lower in ["available", "confirmed", "settled", "active", "completed"]:
+        tone = "pill-success"
+    elif status_lower in ["booked", "pending", "processing", "maintenance"]:
+        tone = "pill-warning"
+    elif status_lower in ["sold", "reserved"]:
+        tone = "pill-primary"
+    else:
+        tone = "pill-destructive"
+
+    return f'<span class="status-pill {tone}">{status}</span>'
+
+
+def vehicle_card(brand: str, model: str, year: int, fuel: str, price: float, status: str):
+    """
+    Renders a Lovable showroom vehicle card (from cars.tsx).
+    """
+    pill = status_pill(status)
+    price_formatted = f"₹{price:,.0f}" if price > 100000 else f"${price:,.0f}"
+    st.html(f'''
+        <article class="lovable-car-card">
+            <div class="car-card-top">
+                <span class="car-brand">{brand}</span>
+                {pill}
+            </div>
+            <h3 class="car-model">{model}</h3>
+            <p class="car-meta">{year} · {fuel}</p>
+            <p class="car-price">{price_formatted}</p>
+        </article>
+    ''')
+
+
+def prediction_card(brand: str, model: str, predicted_count: int, percentage: float, demand: str, recommendation: str):
+    """
+    Renders a Lovable AI Demand prediction card (from predictions.tsx).
+    """
+    demand_class = f"pred-demand-{str(demand).strip().lower()}"
+    st.html(f'''
+        <article class="lovable-prediction-card">
+            <div class="pred-card-top">
+                <div>
+                    <p class="pred-brand">{brand}</p>
+                    <h3 class="pred-model">{model}</h3>
+                </div>
+                <span class="pred-demand-pill {demand_class}">{demand}</span>
+            </div>
+            <p class="pred-count">{predicted_count} <span class="pred-count-sub">bookings forecast</span></p>
+            <div class="pred-progress-bg">
+                <div class="pred-progress-fill {demand_class}" style="width: {min(max(percentage, 5), 100)}%;"></div>
+            </div>
+            <p class="pred-recommendation">{recommendation}</p>
+        </article>
+    ''')
+
+
+def render_data_table(df: pd.DataFrame, caption: str = "Records", status_col: str = None):
+    """
+    Renders a modern Lovable DataTable with header count and status pills.
+    """
+    if df.empty:
+        st.info(f"No records available in {caption}.")
+        return
+
+    columns = df.columns.tolist()
+    rows_html = ""
+    for _, row in df.iterrows():
+        cells_html = ""
+        for col in columns:
+            val = row[col]
+            if status_col and col == status_col:
+                rendered_val = status_pill(str(val))
+            elif "ID" in col.upper():
+                rendered_val = f'<span class="font-mono-id">{val}</span>'
+            elif "PRICE" in col.upper() or "AMOUNT" in col.upper():
+                try:
+                    rendered_val = f"₹{float(val):,.0f}" if float(val) > 100000 else f"${float(val):,.0f}"
+                except Exception:
+                    rendered_val = str(val)
+            else:
+                rendered_val = str(val)
+            cells_html += f"<td>{rendered_val}</td>"
+        rows_html += f"<tr>{cells_html}</tr>"
+
+    headers_html = "".join([f"<th>{col}</th>" for col in columns])
+
+    st.html(f'''
+        <div class="lovable-table-wrapper">
+            <div class="lovable-table-header">
+                <span class="lovable-table-title">{caption}</span>
+                <span class="lovable-table-count">{len(df)} records</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="lovable-table">
+                    <thead>
+                        <tr>{headers_html}</tr>
+                    </thead>
+                    <tbody>
+                        {rows_html}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    ''')
+
