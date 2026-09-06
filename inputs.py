@@ -124,11 +124,11 @@ def show_demand_forecast():
                 )
 
                 st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
-                return
+                # Removed 'return' to ensure prediction_center() is always called
     except Exception:
         pass
 
-    # Fallback Lovable baseline predictions if backend is not responding
+    # Call prediction_center() to show the interactive estimator and detailed predictions
     prediction_center()
 
 
@@ -888,6 +888,130 @@ def dashboard():
 # LOVABLE AI PREDICTION CENTER (MATCHING PREDICTIONS.TSX)
 # =========================================================
 def prediction_center():
+    # Fetch cars dynamically from database for all selectboxes
+    brands = []
+    models_by_brand = {}  # Maps brand -> list of models
+    fuel_types = []  # List of unique fuel types
+    car_lookup = {}  # Maps "Brand Model" -> {"brand": brand, "model": model, "year": year, "fuel": fuel}
+    
+    try:
+        res_cars = requests.get("http://127.0.0.1:5000/get_cars", timeout=10)
+        if res_cars.status_code == 200:
+            cars_data = res_cars.json()
+            if cars_data:
+                for car in cars_data:
+                    # Handle both tuple/list and dict formats
+                    if isinstance(car, (list, tuple)) and len(car) >= 3:
+                        b, m = car[1], car[2]
+                        year = car[3] if len(car) > 3 else 2024
+                        fuel = car[4] if len(car) > 4 else "Petrol"
+                    elif isinstance(car, dict):
+                        b = car.get('Brand', car.get('brand', ''))
+                        m = car.get('Model', car.get('model', ''))
+                        year = car.get('Year', car.get('year', 2024))
+                        fuel = car.get('Fuel_Type', car.get('fuel_type', 'Petrol'))
+                    else:
+                        continue
+
+                    # Only add if both brand and model are valid and non-empty
+                    if b and m and b.strip() and m.strip():
+                        b = b.strip()
+                        m = m.strip()
+                        fuel = fuel.strip() if fuel else "Petrol"
+                        
+                        # Add to brands list if not already there
+                        if b not in brands:
+                            brands.append(b)
+                        
+                        # Add model to brand's model list
+                        if b not in models_by_brand:
+                            models_by_brand[b] = []
+                        if m not in models_by_brand[b]:
+                            models_by_brand[b].append(m)
+                        
+                        # Add to fuel types list if not already there
+                        if fuel not in fuel_types:
+                            fuel_types.append(fuel)
+                        
+                        # Add to lookup for form submission
+                        car_full_name = f"{b} {m}"
+                        car_lookup[car_full_name] = {
+                            "brand": b, 
+                            "model": m, 
+                            "year": year, 
+                            "fuel": fuel
+                        }
+
+                # Sort brands, models, and fuel types alphabetically
+                brands = sorted(list(set(brands)))
+                for brand in models_by_brand:
+                    models_by_brand[brand] = sorted(list(set(models_by_brand[brand])))
+                fuel_types = sorted(list(set(fuel_types)))
+                
+                # Fallback to default fuel types if database has no fuel info
+                if not fuel_types:
+                    fuel_types = ["Electric", "Petrol", "Diesel", "Hybrid"]
+            else:
+                brands = ["No brands available"]
+                models_by_brand = {"No brands available": ["No models available"]}
+                fuel_types = ["Electric", "Petrol", "Diesel", "Hybrid"]
+        else:
+            brands = [f"Error: Status {res_cars.status_code}"]
+            models_by_brand = {f"Error: Status {res_cars.status_code}": ["Error"]}
+            fuel_types = ["Electric", "Petrol", "Diesel", "Hybrid"]
+    except Exception as e:
+        brands = [f"Connection Error: {str(e)}"]
+        models_by_brand = {f"Connection Error: {str(e)}": ["Error"]}
+        fuel_types = ["Electric", "Petrol", "Diesel", "Hybrid"]
+    
+
+
+    # Fetch prediction data dynamically for the bar chart and cards
+    try:
+        res_pred = requests.get("http://127.0.0.1:5000/predict_all_cars", timeout=10)
+        if res_pred.status_code == 200:
+            all_predictions = res_pred.json()
+            if all_predictions:
+                df_p = pd.DataFrame(all_predictions)
+                if 'percentage' in df_p.columns and 'brand' in df_p.columns and 'model' in df_p.columns:
+                    grouped = df_p.groupby(['brand', 'model']).agg({
+                        'percentage': 'mean',
+                        'predicted_count': 'first' if 'predicted_count' in df_p.columns else lambda x: 5,
+                        'demand_level': 'first' if 'demand_level' in df_p.columns else lambda x: "MEDIUM",
+                        'recommendation': 'first' if 'recommendation' in df_p.columns else lambda x: "Standard stock level recommended."
+                    }).reset_index()
+
+                    predictions_data = []
+                    for _, row in grouped.iterrows():
+                        predictions_data.append({
+                            "brand": row['brand'],
+                            "model": row['model'],
+                            "predictedCount": int(row['predicted_count']) if isinstance(row['predicted_count'], (int, float)) else 5,
+                            "percentage": float(row['percentage']),
+                            "demand": str(row['demand_level']).upper(),
+                            "recommendation": str(row['recommendation'])
+                        })
+                    predictions_data = sorted(predictions_data, key=lambda x: x['percentage'], reverse=True)
+                else:
+                    predictions_data = []
+            else:
+                predictions_data = []
+        else:
+            predictions_data = []
+    except Exception:
+        predictions_data = []
+
+    # Fallback data if backend fails
+    if not predictions_data:
+        predictions_data = [
+            {"brand": "Tesla", "model": "Model 3", "predictedCount": 9, "percentage": 92, "demand": "HIGH", "recommendation": "Increase stock by 4 units and prioritise EV charging bundle."},
+            {"brand": "Mahindra", "model": "XUV700", "predictedCount": 7, "percentage": 78, "demand": "HIGH", "recommendation": "Hold current stock; push diesel variant in Tier-2 branches."},
+            {"brand": "Hyundai", "model": "Creta", "predictedCount": 5, "percentage": 61, "demand": "MEDIUM", "recommendation": "Bundle service package to lift conversion."},
+            {"brand": "Kia", "model": "Seltos", "predictedCount": 4, "percentage": 52, "demand": "MEDIUM", "recommendation": "Run a weekend test-drive campaign."},
+            {"brand": "Audi", "model": "Q5", "predictedCount": 2, "percentage": 27, "demand": "LOW", "recommendation": "Reduce inventory; shift focus to finance-led offers."},
+            {"brand": "BMW", "model": "M340i", "predictedCount": 1, "percentage": 18, "demand": "LOW", "recommendation": "Clear ageing stock with loyalty pricing."}
+        ]
+
     # 1. ACCURACY STAT CARDS
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -900,15 +1024,6 @@ def prediction_center():
     st.write("")
 
     # 2. PREDICTED DEMAND BY MODEL HORIZONTAL BAR CHART
-    predictions_data = [
-        {"brand": "Tesla", "model": "Model 3", "predictedCount": 9, "percentage": 92, "demand": "HIGH", "recommendation": "Increase stock by 4 units and prioritise EV charging bundle."},
-        {"brand": "Mahindra", "model": "XUV700", "predictedCount": 7, "percentage": 78, "demand": "HIGH", "recommendation": "Hold current stock; push diesel variant in Tier-2 branches."},
-        {"brand": "Hyundai", "model": "Creta", "predictedCount": 5, "percentage": 61, "demand": "MEDIUM", "recommendation": "Bundle service package to lift conversion."},
-        {"brand": "Kia", "model": "Seltos", "predictedCount": 4, "percentage": 52, "demand": "MEDIUM", "recommendation": "Run a weekend test-drive campaign."},
-        {"brand": "Audi", "model": "Q5", "predictedCount": 2, "percentage": 27, "demand": "LOW", "recommendation": "Reduce inventory; shift focus to finance-led offers."},
-        {"brand": "BMW", "model": "M340i", "predictedCount": 1, "percentage": 18, "demand": "LOW", "recommendation": "Clear ageing stock with loyalty pricing."}
-    ]
-
     st.html("""
     <div class="panel-header" style="margin-bottom: 6px;">
         <div>
@@ -996,20 +1111,44 @@ def prediction_center():
 
     # 4. INTERACTIVE DEMAND PREDICTOR FORM
     st.markdown("<p class='stat-label' style='margin-bottom: 12px;'>Custom Vehicle Demand Estimator</p>", unsafe_allow_html=True)
+
     with st.container():
+        # Brand selection outside form to enable dynamic model updates
+        selected_brand = st.selectbox("Vehicle Brand", brands, key="selected_brand")
+        
+        # Get models for selected brand
+        available_models = models_by_brand.get(selected_brand, ["No models available"])
+        
         with st.form("interactive_prediction_form"):
-            c1, c2, c3 = st.columns(3)
+            # Layout as requested: Model Name, Model Year, Fuel Category
+            c1, c2 = st.columns(2)
+            
             with c1:
-                calc_brand = st.selectbox("Vehicle Brand", ["Tesla", "BMW", "Toyota", "Hyundai", "Mahindra", "Audi", "Kia", "Tata", "Mercedes-Benz"])
-                calc_model = st.text_input("Model Name", value="Model Y")
+                selected_model = st.selectbox("Model Name", available_models, key="selected_model")
+            
             with c2:
                 calc_year = st.number_input("Model Year", min_value=2015, max_value=2030, value=2025, step=1)
-                calc_fuel = st.selectbox("Fuel Category", ["Electric", "Petrol", "Diesel", "Hybrid"])
+            
+            c3, c4 = st.columns(2)
             with c3:
+                calc_fuel = st.selectbox("Fuel Category", fuel_types)
+            with c4:
                 calc_price = st.number_input("Unit Price (INR)", min_value=100000.0, value=3500000.0, step=100000.0)
 
             calc_submit = st.form_submit_button("⚡ Run Instant AI Demand Inference", use_container_width=True)
             if calc_submit:
+                # Try to get car info from lookup, fallback to selected values
+                car_full_name = f"{selected_brand} {selected_model}"
+                car_info = car_lookup.get(car_full_name, {
+                    "brand": selected_brand, 
+                    "model": selected_model, 
+                    "year": 2024, 
+                    "fuel": "Petrol"
+                })
+                
+                calc_brand = car_info["brand"]
+                calc_model = car_info["model"]
+
                 try:
                     import ml_predictor as mlp
                     pred_res = mlp.predict_demand(calc_brand, calc_model, int(calc_year), calc_fuel, float(calc_price))
