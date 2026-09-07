@@ -1127,13 +1127,13 @@ def prediction_center():
                 selected_model = st.selectbox("Model Name", available_models, key="selected_model")
             
             with c2:
-                calc_year = st.number_input("Model Year", min_value=2015, max_value=2030, value=2025, step=1)
+                calc_year = st.number_input("Model Year", value=2025, step=1)
             
             c3, c4 = st.columns(2)
             with c3:
                 calc_fuel = st.selectbox("Fuel Category", fuel_types)
             with c4:
-                calc_price = st.number_input("Unit Price (INR)", min_value=100000.0, value=3500000.0, step=100000.0)
+                calc_price = st.number_input("Unit Price (INR)",value=3500000.0, step=100000.0)
 
             calc_submit = st.form_submit_button("⚡ Run Instant AI Demand Inference", use_container_width=True)
             if calc_submit:
@@ -1160,9 +1160,12 @@ def prediction_center():
                     if calc_fuel in ["Electric", "Hybrid"] or calc_price < 2500000:
                         est_count, est_demand, est_pct = 8, "HIGH", 85.0
                         est_rec = "Strong customer inquiry velocity. Stock 3-5 units for prompt fulfillment."
+                    elif calc_fuel in ["Diesel", "Petrol"] and calc_price >= 2500000:
+                        est_count, est_demand, est_pct = 6, "MEDIUM", 65.0
+                        est_rec = "Moderate interest. Consider bundling service packages to boost sales."
                     else:
-                        est_count, est_demand, est_pct = 4, "MEDIUM", 55.0
-                        est_rec = "Stable interest. Prioritize targeted digital promotions to increase turn."
+                        est_count, est_demand, est_pct = 4, "LOW", 55.0
+                        est_rec = "Lower demand forecast. Focus on marketing campaigns to increase visibility."
 
                 st.success("✅ AI Forecast Computed!")
                 pl.prediction_card(
