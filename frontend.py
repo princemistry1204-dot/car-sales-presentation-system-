@@ -39,7 +39,7 @@ setting = inputs.page_config()
 # ROUTING & VIEWS (MATCHING LOVABLE APPSHELL)
 # ==============================
 if setting == "Dashboard":
-    pl.lovable_header("Admin Dashboard", "Showroom performance and demand signals", badge_text="Live model R² 0.91")
+    pl.lovable_header("Admin Dashboard", "Showroom performance and demand signals", badge_text="Live showroom data")
     inputs.dashboard()
 
 elif setting in ["AI Prediction", "AI Prediction Center"]:
@@ -67,5 +67,33 @@ elif setting == "🚘 My Purchased Cars":
 elif setting == "🏎️ Showroom Fleet":
     inputs.buyer_showroom_cars()
 
+elif setting == "🤝 Buyer Marketplace":
+    import marketplace_ui
+    marketplace_ui.buyer_marketplace_page()
+
+elif setting == "🏷️ Sell Your Car":
+    import marketplace_ui
+    marketplace_ui.sell_your_car_page()
+
+elif setting == "📋 My Listed Cars":
+    import marketplace_ui
+    marketplace_ui.my_listings_page()
+
+elif setting == "💬 Interested Buyers":
+    import marketplace_ui
+    marketplace_ui.interested_buyers_page()
+
+elif setting == "🔔 Notifications":
+    import marketplace_ui
+    marketplace_ui.notifications_page()
+
 elif setting == "📊 Showroom Performance":
     inputs.buyer_showroom_performance()
+
+elif setting == "🏪 Marketplace Admin":
+    import marketplace_ui
+    marketplace_ui.admin_marketplace_page()
+
+elif setting in ("AI Price Estimator", "🤖 AI Price Estimator"):
+    import marketplace_ui
+    marketplace_ui.price_estimator_page()

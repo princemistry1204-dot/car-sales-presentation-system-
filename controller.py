@@ -6,6 +6,10 @@ import SelecT as sel
 from flask import Flask, jsonify, request
 import create as cr
 import ml_predictor as mlp
+import marketplace as mkt
+import price_predictor as pp
+import os
+from flask import send_from_directory
 
 
 app = Flask(__name__)
@@ -181,6 +185,100 @@ def select_data():
 @app.route("/total_vehicles")
 def total_vehicles():
     return sel.total_vehicles()
+
+
+# ==========================================
+# MARKETPLACE: LISTINGS
+# ==========================================
+
+@app.route("/listings", methods=["GET"])
+def listings():
+    return mkt.get_listings()
+
+@app.route("/my_listings", methods=["GET"])
+def my_listings():
+    return mkt.get_my_listings()
+
+@app.route("/listing_detail", methods=["GET"])
+def listing_detail():
+    return mkt.get_listing_detail()
+
+@app.route("/create_listing", methods=["POST"])
+def create_listing():
+    return mkt.create_listing()
+
+@app.route("/update_listing", methods=["POST", "PUT"])
+def update_listing():
+    return mkt.update_listing()
+
+@app.route("/delete_listing", methods=["POST", "DELETE"])
+def delete_listing():
+    return mkt.delete_listing()
+
+@app.route("/set_listing_status", methods=["POST"])
+def set_listing_status():
+    return mkt.set_listing_status()
+
+@app.route("/admin_moderate_listing", methods=["POST"])
+def admin_moderate_listing():
+    return mkt.admin_moderate_listing()
+
+@app.route("/listings/<int:listing_id>/images", methods=["POST"])
+def upload_listing_images(listing_id):
+    # listing_id also accepted via query param fallback inside handler
+    return mkt.upload_listing_images()
+
+
+# ==========================================
+# MARKETPLACE: ENQUIRIES & NOTIFICATIONS
+# ==========================================
+
+@app.route("/enquiries", methods=["GET"])
+def enquiries():
+    return mkt.get_enquiries()
+
+@app.route("/create_enquiry", methods=["POST"])
+def create_enquiry():
+    return mkt.create_enquiry()
+
+@app.route("/update_enquiry_status", methods=["POST"])
+def update_enquiry_status():
+    return mkt.update_enquiry_status()
+
+@app.route("/notifications", methods=["GET"])
+def notifications():
+    return mkt.get_notifications()
+
+@app.route("/notifications/read", methods=["POST"])
+def notifications_read():
+    return mkt.mark_notifications_read()
+
+@app.route("/marketplace_stats", methods=["GET"])
+def marketplace_stats():
+    return mkt.marketplace_stats()
+
+
+# ==========================================
+# AI USED-CAR PRICE ESTIMATOR
+# ==========================================
+
+@app.route("/estimate_price", methods=["POST"])
+def estimate_price():
+    return pp.estimate_price()
+
+@app.route("/price_model_metrics", methods=["GET"])
+def price_model_metrics():
+    return pp.price_metrics()
+
+
+# ==========================================
+# STATIC: LISTING IMAGES
+# ==========================================
+
+@app.route("/uploads/<path:filename>")
+def uploaded_file(filename):
+    safe = os.path.basename(filename)
+    return send_from_directory("uploads", safe)
 
 
 if __name__ == "__main__":

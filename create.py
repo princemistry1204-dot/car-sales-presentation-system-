@@ -70,6 +70,97 @@ def create_tables():
         )
     """)
 
+    # =========================================================
+    # MARKETPLACE TABLES (user-to-user vehicle listings)
+    # =========================================================
+    cmd.execute("""
+    CREATE TABLE IF NOT EXISTS vehicle_listings (
+        Listing_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        Seller_ID INTEGER NOT NULL,
+        Brand TEXT NOT NULL,
+        Model TEXT NOT NULL,
+        Variant TEXT,
+        Year INTEGER NOT NULL,
+        Expected_Price REAL NOT NULL,
+        Original_Price REAL,
+        Kilometres_Driven INTEGER DEFAULT 0,
+        Fuel_Type TEXT,
+        Transmission TEXT,
+        Engine_CC INTEGER,
+        Owners INTEGER DEFAULT 1,
+        Registration_Location TEXT,
+        Condition TEXT,
+        Exterior_Condition TEXT,
+        Interior_Condition TEXT,
+        Scratches TEXT,
+        Dents TEXT,
+        Tyre_Condition TEXT,
+        Engine_Condition TEXT,
+        Accident_History TEXT,
+        Service_History TEXT,
+        Description TEXT,
+        Contact_Phone TEXT,
+        Status TEXT NOT NULL DEFAULT 'Active',
+        Created_At TEXT,
+        Updated_At TEXT,
+        FOREIGN KEY (Seller_ID) REFERENCES users(id)
+    )
+    """)
+
+    cmd.execute("""
+    CREATE TABLE IF NOT EXISTS listing_images (
+        Image_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        Listing_ID INTEGER NOT NULL,
+        Image_Path TEXT NOT NULL,
+        Uploaded_At TEXT,
+        FOREIGN KEY (Listing_ID) REFERENCES vehicle_listings(Listing_ID) ON DELETE CASCADE
+    )
+    """)
+
+    cmd.execute("""
+    CREATE TABLE IF NOT EXISTS buyer_enquiries (
+        Enquiry_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        Listing_ID INTEGER NOT NULL,
+        Buyer_ID INTEGER NOT NULL,
+        Seller_ID INTEGER NOT NULL,
+        Message TEXT,
+        Status TEXT NOT NULL DEFAULT 'New',
+        Created_At TEXT,
+        Updated_At TEXT,
+        FOREIGN KEY (Listing_ID) REFERENCES vehicle_listings(Listing_ID) ON DELETE CASCADE,
+        FOREIGN KEY (Buyer_ID) REFERENCES users(id),
+        FOREIGN KEY (Seller_ID) REFERENCES users(id),
+        UNIQUE (Listing_ID, Buyer_ID)
+    )
+    """)
+
+    cmd.execute("""
+    CREATE TABLE IF NOT EXISTS notifications (
+        Notification_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        User_ID INTEGER NOT NULL,
+        Message TEXT NOT NULL,
+        Notification_Type TEXT,
+        Is_Read INTEGER NOT NULL DEFAULT 0,
+        Created_At TEXT,
+        FOREIGN KEY (User_ID) REFERENCES users(id)
+    )
+    """)
+
+    # Indexes for marketplace lookups
+    for idx_sql in [
+        "CREATE INDEX IF NOT EXISTS idx_listings_seller ON vehicle_listings(Seller_ID)",
+        "CREATE INDEX IF NOT EXISTS idx_listings_status ON vehicle_listings(Status)",
+        "CREATE INDEX IF NOT EXISTS idx_listings_brand ON vehicle_listings(Brand)",
+        "CREATE INDEX IF NOT EXISTS idx_images_listing ON listing_images(Listing_ID)",
+        "CREATE INDEX IF NOT EXISTS idx_enquiries_seller ON buyer_enquiries(Seller_ID)",
+        "CREATE INDEX IF NOT EXISTS idx_enquiries_buyer ON buyer_enquiries(Buyer_ID)",
+        "CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(User_ID)",
+    ]:
+        cmd.execute(idx_sql)
+
+    # Migrate older databases that were created before the marketplace tables
+    # existed (CREATE TABLE IF NOT EXISTS above already covers fresh installs).
+
     # Check and add Price column if missing in existing cars table
     cmd.execute("PRAGMA table_info(cars)")
     car_columns = [col[1] for col in cmd.fetchall()]

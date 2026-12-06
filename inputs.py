@@ -19,12 +19,20 @@ def page_config():
             "Customer",
             "Booking",
             "Employees",
-            "Payments"
+            "Payments",
+            "🤖 AI Price Estimator",
+            "🏪 Marketplace Admin"
         ]
     else:
         options = [
             "🚘 My Purchased Cars",
             "🏎️ Showroom Fleet",
+            "🤝 Buyer Marketplace",
+            "🏷️ Sell Your Car",
+            "📋 My Listed Cars",
+            "💬 Interested Buyers",
+            "🤖 AI Price Estimator",
+            "🔔 Notifications",
             "📊 Showroom Performance"
         ]
 
@@ -152,18 +160,8 @@ def cars_inputs():
                 df = pd.DataFrame(cars)
         else:
             df = pd.DataFrame(columns=["Car ID", "Brand", "Model", "Year", "Fuel_Type", "Status", "Price"])
-    except Exception as e:
-        # Lovable baseline cars fallback
-        df = pd.DataFrame([
-            {"Car ID": 101, "Brand": "Tesla", "Model": "Model 3", "Year": 2024, "Fuel_Type": "Electric", "Status": "Available", "Price": 4290000.0},
-            {"Car ID": 102, "Brand": "BMW", "Model": "M340i", "Year": 2023, "Fuel_Type": "Petrol", "Status": "Booked", "Price": 6950000.0},
-            {"Car ID": 103, "Brand": "Toyota", "Model": "Fortuner", "Year": 2024, "Fuel_Type": "Diesel", "Status": "Available", "Price": 4380000.0},
-            {"Car ID": 104, "Brand": "Hyundai", "Model": "Creta", "Year": 2025, "Fuel_Type": "Petrol", "Status": "Sold", "Price": 1560000.0},
-            {"Car ID": 105, "Brand": "Mahindra", "Model": "XUV700", "Year": 2024, "Fuel_Type": "Diesel", "Status": "Available", "Price": 2490000.0},
-            {"Car ID": 106, "Brand": "Audi", "Model": "Q5", "Year": 2023, "Fuel_Type": "Hybrid", "Status": "Booked", "Price": 7120000.0},
-            {"Car ID": 107, "Brand": "Kia", "Model": "Seltos", "Year": 2025, "Fuel_Type": "Petrol", "Status": "Available", "Price": 1720000.0},
-            {"Car ID": 108, "Brand": "Tata", "Model": "Nexon EV", "Year": 2025, "Fuel_Type": "Electric", "Status": "Sold", "Price": 1690000.0},
-        ])
+    except Exception:
+        df = pd.DataFrame(columns=["Car ID", "Brand", "Model", "Year", "Fuel_Type", "Status", "Price"])
 
     # 1. ADD CAR
     with tab_add:
@@ -329,13 +327,7 @@ def customer_inputs():
         else:
             df = pd.DataFrame(customers)
     except Exception:
-        df = pd.DataFrame([
-            {"Customer ID": 1, "Name": "Aarav Sheth", "Phone": "+91 98200 11223", "Email": "aarav@mail.com", "Driving License": "DL12345"},
-            {"Customer ID": 2, "Name": "Neha Kapoor", "Phone": "+91 99300 55412", "Email": "neha@mail.com", "Driving License": "DL67890"},
-            {"Customer ID": 3, "Name": "Rohan Iyer", "Phone": "+91 90040 87611", "Email": "rohan@mail.com", "Driving License": "DL24680"},
-            {"Customer ID": 4, "Name": "Diya Menon", "Phone": "+91 97650 30112", "Email": "diya@mail.com", "Driving License": "DL13579"},
-            {"Customer ID": 5, "Name": "Kabir Anand", "Phone": "+91 98111 44090", "Email": "kabir@mail.com", "Driving License": "DL98765"},
-        ])
+        df = pd.DataFrame(columns=["Customer ID", "Name", "Phone", "Email", "Driving License"])
 
     with tab_add:
         pl.lovable_header("Register New Customer", "Expand your client base by adding new customers", badge_text="CRM Portal")
@@ -435,12 +427,7 @@ def employee_inputs():
         else:
             df = pd.DataFrame(employees)
     except Exception:
-        df = pd.DataFrame([
-            {"Employee ID": 1, "Name": "Priya Nair", "Role": "Sales Lead", "Phone": "+91 98200 44556", "Salary": 120000.0},
-            {"Employee ID": 2, "Name": "Arjun Rao", "Role": "Sales Executive", "Phone": "+91 98300 77889", "Salary": 85000.0},
-            {"Employee ID": 3, "Name": "Meera Joshi", "Role": "Finance Advisor", "Phone": "+91 99100 22334", "Salary": 95000.0},
-            {"Employee ID": 4, "Name": "Sameer Khan", "Role": "Delivery Manager", "Phone": "+91 97700 88990", "Salary": 90000.0},
-        ])
+        df = pd.DataFrame(columns=["Employee ID", "Name", "Role", "Phone", "Salary"])
 
     with tab_add:
         pl.lovable_header("Onboard Staff Member", "Add new dealership personnel and role designations", badge_text="HR Management")
@@ -542,13 +529,7 @@ def booking_inputs():
         else:
             df = pd.DataFrame(bookings_data)
     except Exception:
-        df = pd.DataFrame([
-            {"Booking ID": 1, "Customer ID": 1, "Car ID": 102, "Employee ID": 1, "Date": "2026-08-28", "Amount": 6950000.0, "Status": "Confirmed"},
-            {"Booking ID": 2, "Customer ID": 2, "Car ID": 104, "Employee ID": 2, "Date": "2026-08-30", "Amount": 1560000.0, "Status": "Confirmed"},
-            {"Booking ID": 3, "Customer ID": 3, "Car ID": 106, "Employee ID": 3, "Date": "2026-09-01", "Amount": 7120000.0, "Status": "Pending"},
-            {"Booking ID": 4, "Customer ID": 4, "Car ID": 108, "Employee ID": 4, "Date": "2026-09-02", "Amount": 1690000.0, "Status": "Confirmed"},
-            {"Booking ID": 5, "Customer ID": 5, "Car ID": 103, "Employee ID": 1, "Date": "2026-09-03", "Amount": 4380000.0, "Status": "Cancelled"},
-        ])
+        df = pd.DataFrame(columns=["Booking ID", "Customer ID", "Car ID", "Employee ID", "Date", "Amount", "Status"])
 
     with tab_add:
         pl.lovable_header("Create New Booking", "Assign a vehicle to a customer and schedule delivery", badge_text="Dispatch")
@@ -645,13 +626,7 @@ def payment_inputs():
         else:
             df = pd.DataFrame(payments_data)
     except Exception:
-        df = pd.DataFrame([
-            {"Payment ID": 1, "Booking ID": 1, "Date": "2026-08-28", "Amount": 6950000.0, "Method": "Finance", "Status": "Completed"},
-            {"Payment ID": 2, "Booking ID": 2, "Date": "2026-08-30", "Amount": 1560000.0, "Method": "Credit Card", "Status": "Completed"},
-            {"Payment ID": 3, "Booking ID": 3, "Date": "2026-09-01", "Amount": 3560000.0, "Method": "Bank Transfer", "Status": "Processing"},
-            {"Payment ID": 4, "Booking ID": 4, "Date": "2026-09-02", "Amount": 1690000.0, "Method": "Cash", "Status": "Completed"},
-            {"Payment ID": 5, "Booking ID": 5, "Date": "2026-09-03", "Amount": 438000.0, "Method": "Credit Card", "Status": "Failed"},
-        ])
+        df = pd.DataFrame(columns=["Payment ID", "Booking ID", "Date", "Amount", "Method", "Status"])
 
     with tab_add:
         pl.lovable_header("Record New Payment", "Log a financial transaction for a vehicle booking", badge_text="Finance HQ")
@@ -725,23 +700,37 @@ def payment_inputs():
 # LOVABLE ADMIN DASHBOARD (MATCHING DASHBOARD.TSX)
 # =========================================================
 def dashboard():
-    # 1. TOP 4 STAT CARDS (EXACT MATCH TO LOVABLE)
+    # 1. TOP STAT CARDS - all values computed live from the backend
+    metrics = {}
+    n_customers = 0
     try:
         m_res = requests.get("http://127.0.0.1:5000/get_showroom_metrics", timeout=5)
         metrics = m_res.json()
-        total_cars_val = str(metrics.get("total_cars", 128))
     except Exception:
-        total_cars_val = "128"
+        metrics = {}
+    try:
+        c_res = requests.get("http://127.0.0.1:5000/get_customers", timeout=5)
+        cust = c_res.json()
+        n_customers = len(cust) if isinstance(cust, list) else 0
+    except Exception:
+        n_customers = 0
+
+    total_cars_val = metrics.get("total_cars", 0)
+    avail_val = metrics.get("available_cars", 0)
+    sold_val = metrics.get("sold_cars", 0)
+    revenue_val = metrics.get("total_revenue", 0)
+    bookings_val = metrics.get("total_bookings", 0)
+    conversion = round(sold_val / total_cars_val * 100, 1) if total_cars_val else 0.0
 
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        pl.lovable_stat_card("Cars in stock", total_cars_val, delta="+8 this week", icon="🚘")
+        pl.lovable_stat_card("Cars in stock", str(total_cars_val), delta=f"{avail_val} available", icon="🚘")
     with col2:
-        pl.lovable_stat_card("Active customers", "642", delta="+3.4% MoM", icon="👥")
+        pl.lovable_stat_card("Active customers", str(n_customers), delta="Registered buyers", icon="👥")
     with col3:
-        pl.lovable_stat_card("Revenue (Sep)", "₹4,82,00,000", delta="+12.1% MoM", icon="💳")
+        pl.lovable_stat_card("Revenue (completed)", f"₹{revenue_val:,.0f}", delta="Settled payments", icon="💳")
     with col4:
-        pl.lovable_stat_card("Conversion rate", "34.6%", delta="+2.2 pts", icon="📈")
+        pl.lovable_stat_card("Conversion rate", f"{conversion}%", delta=f"{bookings_val} bookings", icon="📈")
 
     st.write("")
 
@@ -758,59 +747,84 @@ def dashboard():
         </div>
         """)
 
-        months = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"]
-        sales_units = [18, 24, 21, 29, 34, 31, 39]
-        booking_units = [26, 31, 28, 37, 41, 44, 49]
+        months = []
+        sales_units = []
+        booking_units = []
+        bookings_available = False
 
-        fig_area = go.Figure()
-        fig_area.add_trace(go.Scatter(
-            x=months,
-            y=booking_units,
-            mode='lines',
-            name='Bookings',
-            line=dict(color='#f59e0b', width=2.5, shape='spline'),
-            fill='tozeroy',
-            fillcolor='rgba(245, 158, 11, 0.12)',
-            hovertemplate="<b>%{x}</b><br>Bookings: %{y} units<extra></extra>"
-        ))
-        fig_area.add_trace(go.Scatter(
-            x=months,
-            y=sales_units,
-            mode='lines',
-            name='Sales',
-            line=dict(color='#3b82f6', width=2.5, shape='spline'),
-            fill='tozeroy',
-            fillcolor='rgba(59, 130, 246, 0.22)',
-            hovertemplate="<b>%{x}</b><br>Sales: %{y} units<extra></extra>"
-        ))
+        try:
+            bk_res = requests.get("http://127.0.0.1:5000/get_bookings", timeout=10)
+            bk_rows = bk_res.json()
+            if bk_rows and len(bk_rows[0]) == 7:
+                bk_df = pd.DataFrame(bk_rows, columns=["Booking ID", "Customer ID", "Car ID", "Employee ID", "Date", "Amount", "Status"])
+                bk_df["Date"] = pd.to_datetime(bk_df["Date"], errors="coerce")
+                bk_df = bk_df.dropna(subset=["Date"])
+                if not bk_df.empty:
+                    last_month = bk_df["Date"].max().to_period("M")
+                    period_range = pd.period_range(end=last_month, periods=7, freq="M")
+                    bk_df["Month"] = bk_df["Date"].dt.to_period("M")
+                    bookings_counts = bk_df.groupby("Month").size()
+                    sales_mask = bk_df["Status"].astype(str).str.lower().isin(["delivered", "confirmed"])
+                    sales_counts = bk_df[sales_mask].groupby("Month").size()
+                    months = pd.period_range(end=last_month, periods=7, freq="M").strftime("%b").tolist()
+                    booking_units = [int(bookings_counts.get(p, 0)) for p in period_range]
+                    sales_units = [int(sales_counts.get(p, 0)) for p in period_range]
+                    bookings_available = True
+        except Exception:
+            bookings_available = False
 
-        fig_area.update_layout(
-            template="plotly_dark",
-            height=300,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="Inter, sans-serif", color="#94a3b8"),
-            margin=dict(l=10, r=10, t=10, b=10),
-            legend=dict(
-                orientation="h",
-                yanchor="bottom",
-                y=1.02,
-                xanchor="right",
-                x=1
-            ),
-            xaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                tickfont=dict(size=12)
-            ),
-            yaxis=dict(
-                showgrid=True,
-                gridcolor="rgba(255, 255, 255, 0.05)",
-                zeroline=False,
-                tickfont=dict(size=12)
+        if not bookings_available:
+            st.info("No booking data yet — the trend chart will populate once bookings exist.")
+        else:
+            fig_area = go.Figure()
+            fig_area.add_trace(go.Scatter(
+                x=months,
+                y=booking_units,
+                mode='lines',
+                name='Bookings',
+                line=dict(color='#f59e0b', width=2.5, shape='spline'),
+                fill='tozeroy',
+                fillcolor='rgba(245, 158, 11, 0.12)',
+                hovertemplate="<b>%{x}</b><br>Bookings: %{y} units<extra></extra>"
+            ))
+            fig_area.add_trace(go.Scatter(
+                x=months,
+                y=sales_units,
+                mode='lines',
+                name='Sales',
+                line=dict(color='#3b82f6', width=2.5, shape='spline'),
+                fill='tozeroy',
+                fillcolor='rgba(59, 130, 246, 0.22)',
+                hovertemplate="<b>%{x}</b><br>Sales: %{y} units<extra></extra>"
+            ))
+
+            fig_area.update_layout(
+                template="plotly_dark",
+                height=300,
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(family="Inter, sans-serif", color="#94a3b8"),
+                margin=dict(l=10, r=10, t=10, b=10),
+                legend=dict(
+                    orientation="h",
+                    yanchor="bottom",
+                    y=1.02,
+                    xanchor="right",
+                    x=1
+                ),
+                xaxis=dict(
+                    showgrid=False,
+                    zeroline=False,
+                    tickfont=dict(size=12)
+                ),
+                yaxis=dict(
+                    showgrid=True,
+                    gridcolor="rgba(255, 255, 255, 0.05)",
+                    zeroline=False,
+                    tickfont=dict(size=12)
+                )
             )
-        )
-        st.plotly_chart(fig_area, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_area, use_container_width=True, config={"displayModeBar": False})
 
     with chart_right:
         st.html("""
@@ -822,66 +836,183 @@ def dashboard():
         </div>
         """)
 
-        fuel_data = [
-            {"name": "Petrol", "value": 38, "color": "#3b82f6"},
-            {"name": "Diesel", "value": 24, "color": "#38bdf8"},
-            {"name": "Electric", "value": 27, "color": "#f59e0b"},
-            {"name": "Hybrid", "value": 11, "color": "#10b981"},
-        ]
+        fuel_data = []
 
-        fig_pie = go.Figure(data=[go.Pie(
-            labels=[f["name"] for f in fuel_data],
-            values=[f["value"] for f in fuel_data],
-            hole=0.58,
-            marker=dict(colors=[f["color"] for f in fuel_data]),
-            textinfo='none',
-            hoverinfo='label+percent',
-            hovertemplate="<b>%{label}</b>: %{value}%<extra></extra>"
-        )])
+        try:
+            cars_res = requests.get("http://127.0.0.1:5000/get_cars", timeout=10)
+            cars_rows = cars_res.json()
+            if cars_rows and len(cars_rows[0]) == 7:
+                cars_df = pd.DataFrame(cars_rows, columns=["Car ID", "Brand", "Model", "Year", "Fuel_Type", "Status", "Price"])
+                sold_mask = cars_df["Status"].astype(str).str.lower() == "sold"
+                fuel_pool = cars_df[sold_mask] if sold_mask.any() else cars_df
+                fuel_counts = fuel_pool["Fuel_Type"].astype(str).str.strip().value_counts()
+                if not fuel_counts.empty:
+                    fuel_palette = {"Petrol": "#3b82f6", "Diesel": "#38bdf8", "Electric": "#f59e0b", "Hybrid": "#10b981"}
+                    fuel_total_live = float(fuel_counts.sum())
+                    fuel_data = [
+                        {"name": str(fuel), "value": round(int(count) / fuel_total_live * 100), "color": fuel_palette.get(str(fuel), "#38bdf8")}
+                        for fuel, count in fuel_counts.items()
+                    ]
+        except Exception:
+            fuel_data = []
 
-        fig_pie.update_layout(
-            template="plotly_dark",
-            height=210,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            margin=dict(l=5, r=5, t=5, b=5),
-            showlegend=False
-        )
-        st.plotly_chart(fig_pie, use_container_width=True, config={"displayModeBar": False})
+        if not fuel_data:
+            st.info("No vehicle data yet — fuel mix will appear once inventory exists.")
+        else:
+            fig_pie = go.Figure(data=[go.Pie(
+                labels=[f["name"] for f in fuel_data],
+                values=[f["value"] for f in fuel_data],
+                hole=0.58,
+                marker=dict(colors=[f["color"] for f in fuel_data]),
+                textinfo='none',
+                hoverinfo='label+percent',
+                hovertemplate="<b>%{label}</b>: %{value}%<extra></extra>"
+            )])
 
-        legend_items = "".join([
-            f'<li style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px;">'
-            f'<span style="display: flex; align-items: center; gap: 8px; color: #94a3b8;">'
-            f'<span style="width: 8px; height: 8px; border-radius: 50%; background: {f["color"]};"></span>{f["name"]}'
-            f'</span>'
-            f'<span style="font-weight: 600; color: #f8fafc;">{f["value"]}%</span>'
-            f'</li>'
-            for f in fuel_data
-        ])
-        st.html(f'<ul style="list-style: none; padding: 0; margin: 8px 0 0 0;">{legend_items}</ul>')
+            fig_pie.update_layout(
+                template="plotly_dark",
+                height=210,
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                margin=dict(l=5, r=5, t=5, b=5),
+                showlegend=False
+            )
+            st.plotly_chart(fig_pie, use_container_width=True, config={"displayModeBar": False})
+
+            fuel_total = sum(f["value"] for f in fuel_data) or 1
+            legend_items = "".join([
+                f'<li style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px;">'
+                f'<span style="display: flex; align-items: center; gap: 8px; color: #94a3b8;">'
+                f'<span style="width: 8px; height: 8px; border-radius: 50%; background: {f["color"]};"></span>{f["name"]}'
+                f'</span>'
+                f'<span style="font-weight: 600; color: #f8fafc;">{f["value"] / fuel_total * 100:.0f}%</span>'
+                f'</li>'
+                for f in fuel_data
+            ])
+            st.html(f'<ul style="list-style: none; padding: 0; margin: 8px 0 0 0;">{legend_items}</ul>')
 
     st.write("")
 
+    # 2b. INVENTORY ANALYTICS - all charts computed live from /get_cars
+    _dashboard_inventory_charts()
+
     # 3. RECENT BOOKINGS TABLE
+    view_df = pd.DataFrame()
     try:
         res = requests.get("http://127.0.0.1:5000/select", timeout=10)
         data = res.json()
-        df = pd.DataFrame(data, columns=[
-            "Customer", "Brand", "Model", "Fuel", "Booking_Date",
-            "Status", "Amount", "Payment_Method", "Payment_Status", "Agent"
-        ])
-        df["Vehicle"] = df["Brand"] + " " + df["Model"]
-        view_df = df[["Customer", "Vehicle", "Amount", "Status"]].copy()
+        if data:
+            df = pd.DataFrame(data, columns=[
+                "Customer", "Brand", "Model", "Fuel", "Booking_Date",
+                "Status", "Amount", "Payment_Method", "Payment_Status", "Agent"
+            ])
+            df["Vehicle"] = df["Brand"] + " " + df["Model"]
+            df["Booking_Date"] = pd.to_datetime(df["Booking_Date"], errors="coerce")
+            df = df.sort_values("Booking_Date", ascending=False)
+            view_df = df[["Customer", "Vehicle", "Amount", "Status"]].copy()
+            view_df["Amount"] = view_df["Amount"].fillna(0)
     except Exception:
-        view_df = pd.DataFrame([
-            {"Booking ID": "BK-9001", "Customer": "Aarav Sheth", "Vehicle": "BMW M340i", "Amount": 6950000, "Status": "Confirmed"},
-            {"Booking ID": "BK-9002", "Customer": "Neha Kapoor", "Vehicle": "Hyundai Creta", "Amount": 1560000, "Status": "Confirmed"},
-            {"Booking ID": "BK-9003", "Customer": "Rohan Iyer", "Vehicle": "Audi Q5", "Amount": 7120000, "Status": "Pending"},
-            {"Booking ID": "BK-9004", "Customer": "Diya Menon", "Vehicle": "Tata Nexon EV", "Amount": 1690000, "Status": "Confirmed"},
-            {"Booking ID": "BK-9005", "Customer": "Kabir Anand", "Vehicle": "Toyota Fortuner", "Amount": 4380000, "Status": "Cancelled"},
-        ])
+        view_df = pd.DataFrame()
 
     pl.render_data_table(view_df, caption="Recent Bookings & Order Activity", status_col="Status")
+
+
+def _dashboard_inventory_charts():
+    """Live inventory + revenue analytics for the admin dashboard."""
+    cars_df = pd.DataFrame()
+    try:
+        res = requests.get("http://127.0.0.1:5000/get_cars", timeout=10)
+        rows = res.json()
+        if rows and len(rows[0]) == 7:
+            cars_df = pd.DataFrame(rows, columns=["Car ID", "Brand", "Model", "Year", "Fuel_Type", "Status", "Price"])
+    except Exception:
+        cars_df = pd.DataFrame()
+
+    if cars_df.empty:
+        st.info("No inventory data — analytics charts will appear once vehicles are added.")
+        return
+
+    st.markdown("<p class='stat-label' style='margin: 8px 0 12px 0;'>Inventory & Revenue Analytics</p>", unsafe_allow_html=True)
+
+    def _panel(title, subtitle=""):
+        st.html(f"""
+        <div class="panel-header" style="margin-bottom: 8px;">
+            <div>
+                <p class="panel-title">{title}</p>
+                <p class="panel-subtitle">{subtitle}</p>
+            </div>
+        </div>
+        """)
+
+    def _base_layout(fig, height=260):
+        fig.update_layout(
+            template="plotly_dark", height=height,
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Inter, sans-serif", color="#94a3b8"),
+            margin=dict(l=10, r=10, t=10, b=10),
+            coloraxis_showscale=False,
+        )
+        return fig
+
+    row1 = st.columns(2)
+    with row1[0]:
+        _panel("Vehicles by brand", "Live fleet distribution")
+        brand_counts = cars_df["Brand"].astype(str).str.strip().value_counts().reset_index()
+        brand_counts.columns = ["Brand", "Count"]
+        fig = px.bar(brand_counts, x="Brand", y="Count", color="Count",
+                     color_continuous_scale=["#3b82f6", "#38bdf8"], text="Count")
+        fig.update_traces(textposition="outside", cliponaxis=False)
+        fig.update_xaxes(tickangle=-30)
+        st.plotly_chart(_base_layout(fig), use_container_width=True, config={"displayModeBar": False})
+    with row1[1]:
+        _panel("Inventory by year", "Model year distribution")
+        year_counts = cars_df["Year"].astype(int).value_counts().sort_index().reset_index()
+        year_counts.columns = ["Year", "Count"]
+        fig = px.bar(year_counts, x="Year", y="Count", color="Count",
+                     color_continuous_scale=["#10b981", "#38bdf8"], text="Count")
+        fig.update_traces(textposition="outside", cliponaxis=False)
+        st.plotly_chart(_base_layout(fig), use_container_width=True, config={"displayModeBar": False})
+
+    row2 = st.columns(2)
+    with row2[0]:
+        _panel("Average price by brand", "Showroom pricing (₹)")
+        avg_price = cars_df.groupby("Brand")["Price"].mean().reset_index().sort_values("Price")
+        avg_price.columns = ["Brand", "AvgPrice"]
+        fig = px.bar(avg_price, x="AvgPrice", y="Brand", orientation="h", color="AvgPrice",
+                     color_continuous_scale=["#f59e0b", "#f97316"],
+                     labels={"AvgPrice": "Avg Price (₹)", "Brand": ""}, text_auto=".2s")
+        st.plotly_chart(_base_layout(fig), use_container_width=True, config={"displayModeBar": False})
+    with row2[1]:
+        _panel("Fleet status distribution", "Available vs sold vs other")
+        status_counts = cars_df["Status"].astype(str).str.strip().value_counts().reset_index()
+        status_counts.columns = ["Status", "Count"]
+        colors = {"Available": "#10b981", "Sold": "#3b82f6", "Booked": "#f59e0b",
+                  "Reserved": "#38bdf8", "Maintenance": "#94a3b8", "Under Service": "#94a3b8"}
+        fig = px.pie(status_counts, names="Status", values="Count", hole=0.55,
+                     color="Status", color_discrete_map=colors)
+        fig.update_traces(textinfo="percent+label")
+        st.plotly_chart(_base_layout(fig, 260), use_container_width=True, config={"displayModeBar": False})
+
+    # Monthly revenue from payments
+    try:
+        p_res = requests.get("http://127.0.0.1:5000/get_payments", timeout=10)
+        p_rows = p_res.json()
+        if p_rows and len(p_rows[0]) == 6:
+            pay_df = pd.DataFrame(p_rows, columns=["Payment ID", "Booking ID", "Date", "Amount", "Method", "Status"])
+            pay_df["Date"] = pd.to_datetime(pay_df["Date"], errors="coerce")
+            pay_df = pay_df.dropna(subset=["Date"])
+            completed = pay_df[pay_df["Status"].astype(str).str.lower() == "completed"]
+            if not completed.empty:
+                completed = completed.copy()
+                completed["Month"] = completed["Date"].dt.to_period("M").astype(str)
+                rev = completed.groupby("Month")["Amount"].sum().reset_index()
+                _panel("Monthly revenue", "Completed payments only")
+                fig = px.bar(rev, x="Month", y="Amount", color="Amount",
+                             color_continuous_scale=["#3b82f6", "#10b981"],
+                             labels={"Amount": "Revenue (₹)", "Month": ""}, text_auto=".2s")
+                st.plotly_chart(_base_layout(fig), use_container_width=True, config={"displayModeBar": False})
+    except Exception:
+        pass
 
 
 # =========================================================
@@ -974,12 +1105,20 @@ def prediction_center():
             if all_predictions:
                 df_p = pd.DataFrame(all_predictions)
                 if 'percentage' in df_p.columns and 'brand' in df_p.columns and 'model' in df_p.columns:
-                    grouped = df_p.groupby(['brand', 'model']).agg({
-                        'percentage': 'mean',
-                        'predicted_count': 'first' if 'predicted_count' in df_p.columns else lambda x: 5,
-                        'demand_level': 'first' if 'demand_level' in df_p.columns else lambda x: "MEDIUM",
-                        'recommendation': 'first' if 'recommendation' in df_p.columns else lambda x: "Standard stock level recommended."
-                    }).reset_index()
+                    agg_spec = {'percentage': 'mean'}
+                    for extra_col in ('predicted_count', 'demand_level', 'recommendation'):
+                        if extra_col in df_p.columns:
+                            agg_spec[extra_col] = 'first'
+                    grouped = df_p.groupby(['brand', 'model']).agg(agg_spec).reset_index()
+
+                    if 'predicted_count' not in grouped.columns:
+                        grouped['predicted_count'] = (grouped['percentage'] / 10.0).round()
+                    if 'demand_level' not in grouped.columns:
+                        grouped['demand_level'] = grouped['predicted_count'].apply(
+                            lambda c: 'LOW' if c <= 2 else ('MEDIUM' if c <= 5 else 'HIGH')
+                        )
+                    if 'recommendation' not in grouped.columns:
+                        grouped['recommendation'] = 'Standard stock level recommended.'
 
                     predictions_data = []
                     for _, row in grouped.iterrows():
@@ -1001,25 +1140,26 @@ def prediction_center():
     except Exception:
         predictions_data = []
 
-    # Fallback data if backend fails
-    if not predictions_data:
-        predictions_data = [
-            {"brand": "Tesla", "model": "Model 3", "predictedCount": 9, "percentage": 92, "demand": "HIGH", "recommendation": "Increase stock by 4 units and prioritise EV charging bundle."},
-            {"brand": "Mahindra", "model": "XUV700", "predictedCount": 7, "percentage": 78, "demand": "HIGH", "recommendation": "Hold current stock; push diesel variant in Tier-2 branches."},
-            {"brand": "Hyundai", "model": "Creta", "predictedCount": 5, "percentage": 61, "demand": "MEDIUM", "recommendation": "Bundle service package to lift conversion."},
-            {"brand": "Kia", "model": "Seltos", "predictedCount": 4, "percentage": 52, "demand": "MEDIUM", "recommendation": "Run a weekend test-drive campaign."},
-            {"brand": "Audi", "model": "Q5", "predictedCount": 2, "percentage": 27, "demand": "LOW", "recommendation": "Reduce inventory; shift focus to finance-led offers."},
-            {"brand": "BMW", "model": "M340i", "predictedCount": 1, "percentage": 18, "demand": "LOW", "recommendation": "Clear ageing stock with loyalty pricing."}
-        ]
+    # No synthetic fallback: when the backend/model is unavailable we show an
+    # explicit empty state instead of fabricated predictions.
 
-    # 1. ACCURACY STAT CARDS
+    # 1. ACCURACY STAT CARDS (live metrics from trained model)
+    try:
+        import ml_predictor as mlp
+        _, _, live_metrics = mlp.load_assets()
+        r2_val = f"{float(live_metrics.get('r2', 0)):.2f}"
+        mae_val = f"{float(live_metrics.get('mae', 0)):.2f}"
+        rmse_val = f"{float(live_metrics.get('rmse', 0)):.2f}"
+    except Exception:
+        r2_val, mae_val, rmse_val = "n/a", "n/a", "n/a"
+
     col1, col2, col3 = st.columns(3)
     with col1:
-        pl.lovable_stat_card("Model R² score", "0.91", delta="RandomForestRegressor", icon="🧠")
+        pl.lovable_stat_card("Model R² score", r2_val, delta="RandomForestRegressor", icon="🧠")
     with col2:
-        pl.lovable_stat_card("Mean abs. error", "0.64", delta="Optimal Convergence", icon="🎯")
+        pl.lovable_stat_card("Mean abs. error", mae_val, delta="Optimal Convergence", icon="🎯")
     with col3:
-        pl.lovable_stat_card("RMSE", "0.88", delta="Low Variance", icon="⚡")
+        pl.lovable_stat_card("RMSE", rmse_val, delta="Low Variance", icon="⚡")
 
     st.write("")
 
@@ -1033,54 +1173,57 @@ def prediction_center():
     </div>
     """)
 
-    chart_df = pd.DataFrame(predictions_data)
-    chart_df["car"] = chart_df["brand"] + " " + chart_df["model"]
+    if not predictions_data:
+        st.info("No demand predictions available — add vehicles and booking history, then retrain the model.")
+    else:
+        chart_df = pd.DataFrame(predictions_data)
+        chart_df["car"] = chart_df["brand"] + " " + chart_df["model"]
 
-    color_map = {"HIGH": "#10b981", "MEDIUM": "#f59e0b", "LOW": "#3b82f6"}
-    bar_colors = [color_map[d] for d in chart_df["demand"]]
+        color_map = {"HIGH": "#10b981", "MEDIUM": "#f59e0b", "LOW": "#3b82f6"}
+        bar_colors = [color_map.get(d, "#3b82f6") for d in chart_df["demand"]]
 
-    fig = go.Figure(go.Bar(
-        x=chart_df["percentage"],
-        y=chart_df["car"],
-        orientation='h',
-        marker=dict(
-            color=bar_colors,
-            line=dict(width=0),
-            cornerradius=6
-        ),
-        text=chart_df["percentage"].apply(lambda p: f"{p}%"),
-        textposition='outside',
-        hovertemplate="<b>%{y}</b><br>Demand: %{x}%<extra></extra>"
-    ))
+        fig = go.Figure(go.Bar(
+            x=chart_df["percentage"],
+            y=chart_df["car"],
+            orientation='h',
+            marker=dict(
+                color=bar_colors,
+                line=dict(width=0),
+                cornerradius=6
+            ),
+            text=chart_df["percentage"].apply(lambda p: f"{p}%"),
+            textposition='outside',
+            hovertemplate="<b>%{y}</b><br>Demand: %{x}%<extra></extra>"
+        ))
 
-    fig.update_layout(
-        template="plotly_dark",
-        height=320,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color="#94a3b8"),
-        margin=dict(l=10, r=20, t=10, b=10),
-        xaxis=dict(
-            showgrid=True,
-            gridcolor="rgba(255, 255, 255, 0.05)",
-            zeroline=False,
-            range=[0, 105],
-            tickfont=dict(size=11)
-        ),
-        yaxis=dict(
-            showgrid=False,
-            autorange="reversed",
-            tickfont=dict(size=12, color="#f8fafc")
+        fig.update_layout(
+            template="plotly_dark",
+            height=320,
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Inter, sans-serif", color="#94a3b8"),
+            margin=dict(l=10, r=20, t=10, b=10),
+            xaxis=dict(
+                showgrid=True,
+                gridcolor="rgba(255, 255, 255, 0.05)",
+                zeroline=False,
+                range=[0, 105],
+                tickfont=dict(size=11)
+            ),
+            yaxis=dict(
+                showgrid=False,
+                autorange="reversed",
+                tickfont=dict(size=12, color="#f8fafc")
+            )
         )
-    )
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
     st.write("")
 
     # 3. GRID OF 6 AI PREDICTION CARDS
     st.markdown("<p class='stat-label' style='margin-bottom: 12px;'>Actionable Stocking Recommendations</p>", unsafe_allow_html=True)
     row1_cols = st.columns(3)
-    for i in range(3):
+    for i in range(min(3, len(predictions_data))):
         p = predictions_data[i]
         with row1_cols[i]:
             pl.prediction_card(
@@ -1095,7 +1238,7 @@ def prediction_center():
     st.write("")
 
     row2_cols = st.columns(3)
-    for i in range(3, 6):
+    for i in range(3, min(6, len(predictions_data))):
         p = predictions_data[i]
         with row2_cols[i - 3]:
             pl.prediction_card(
@@ -1151,21 +1294,23 @@ def prediction_center():
 
                 try:
                     import ml_predictor as mlp
-                    pred_res = mlp.predict_demand(calc_brand, calc_model, int(calc_year), calc_fuel, float(calc_price))
-                    est_count = pred_res.get("predicted_count", 6)
-                    est_demand = pred_res.get("demand_level", "HIGH")
-                    est_pct = pred_res.get("demand_percentage", 75.0)
-                    est_rec = pred_res.get("recommendation", "High market demand. Keep adequate showroom inventory.")
-                except Exception:
-                    if calc_fuel in ["Electric", "Hybrid"] or calc_price < 2500000:
-                        est_count, est_demand, est_pct = 8, "HIGH", 85.0
-                        est_rec = "Strong customer inquiry velocity. Stock 3-5 units for prompt fulfillment."
-                    elif calc_fuel in ["Diesel", "Petrol"] and calc_price >= 2500000:
-                        est_count, est_demand, est_pct = 6, "MEDIUM", 65.0
-                        est_rec = "Moderate interest. Consider bundling service packages to boost sales."
-                    else:
-                        est_count, est_demand, est_pct = 4, "LOW", 55.0
-                        est_rec = "Lower demand forecast. Focus on marketing campaigns to increase visibility."
+                    pred_res = mlp.predict_demand({
+                        "Brand": calc_brand,
+                        "Model": calc_model,
+                        "Year": int(calc_year),
+                        "Fuel_Type": calc_fuel,
+                        "Price": float(calc_price),
+                        "historical_bookings": 0,
+                        "cancellations": 0,
+                        "avg_booking_amount": float(calc_price)
+                    })
+                    est_count = int(pred_res.get("prediction", pred_res.get("predicted_count", 6)))
+                    est_demand = str(pred_res.get("demand_level", "HIGH")).upper()
+                    est_pct = min(100.0, est_count / 10.0 * 100.0)
+                    est_rec = pred_res.get("recommendation", "Review model output for stocking guidance.")
+                except Exception as e:
+                    st.error(f"Demand model unavailable: {e}")
+                    return
 
                 st.success("✅ AI Forecast Computed!")
                 pl.prediction_card(
@@ -1216,9 +1361,25 @@ def buyer_purchased_cars():
 
         st.write("")
         pl.render_data_table(df, caption="Order History & Delivery Timeline", status_col="Booking Status")
+
+        # Live purchase analytics: vehicles owned per brand
+        try:
+            brand_counts = df["Brand"].astype(str).str.strip().value_counts().reset_index()
+            brand_counts.columns = ["Brand", "Vehicles"]
+            if not brand_counts.empty:
+                fig = px.bar(brand_counts, x="Brand", y="Vehicles", color="Vehicles",
+                             color_continuous_scale=["#3b82f6", "#38bdf8"], text="Vehicles")
+                fig.update_traces(textposition="outside", cliponaxis=False)
+                fig.update_layout(template="plotly_dark", height=240,
+                                  paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                                  font=dict(family="Inter, sans-serif", color="#94a3b8"),
+                                  margin=dict(l=10, r=10, t=10, b=10), coloraxis_showscale=False)
+                st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        except Exception:
+            pass
     else:
         st.info(f"👋 Welcome {username}! You do not currently have any vehicles registered or booked.")
-        st.markdown("Explore our **🏎️ Showroom Fleet** from the sidebar to browse our luxury & electric lineup!")
+        st.markdown("Explore our **🏎️ Showroom Fleet** or the **🤝 Buyer Marketplace** from the sidebar!")
 
 
 def buyer_showroom_cars():
@@ -1232,12 +1393,7 @@ def buyer_showroom_cars():
         else:
             df = pd.DataFrame(cars)
     except Exception:
-        df = pd.DataFrame([
-            {"Car ID": 101, "Brand": "Tesla", "Model": "Model 3", "Year": 2024, "Fuel Type": "Electric", "Status": "Available", "Price": 4290000},
-            {"Car ID": 103, "Brand": "Toyota", "Model": "Fortuner", "Year": 2024, "Fuel Type": "Diesel", "Status": "Available", "Price": 4380000},
-            {"Car ID": 105, "Brand": "Mahindra", "Model": "XUV700", "Year": 2024, "Fuel Type": "Diesel", "Status": "Available", "Price": 2490000},
-            {"Car ID": 107, "Brand": "Kia", "Model": "Seltos", "Year": 2025, "Fuel Type": "Petrol", "Status": "Available", "Price": 1720000},
-        ])
+        df = pd.DataFrame(columns=["Car ID", "Brand", "Model", "Year", "Fuel Type", "Status", "Price"])
 
     if not df.empty:
         col1, col2 = st.columns(2)
@@ -1290,17 +1446,17 @@ def buyer_showroom_performance():
         m_res = requests.get("http://127.0.0.1:5000/get_showroom_metrics", timeout=10)
         metrics = m_res.json()
     except Exception:
-        metrics = {"total_cars": 128, "available_cars": 84, "sold_cars": 44, "total_bookings": 156}
+        metrics = {"total_cars": 0, "available_cars": 0, "sold_cars": 0, "total_bookings": 0}
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        pl.lovable_stat_card("Showroom Fleet", str(metrics.get("total_cars", 128)), delta="In Inventory", icon="🚗")
+        pl.lovable_stat_card("Showroom Fleet", str(metrics.get("total_cars", 0)), delta="In Inventory", icon="🚗")
     with c2:
-        pl.lovable_stat_card("Available for Sale", str(metrics.get("available_cars", 84)), delta="Ready for Delivery", icon="✅")
+        pl.lovable_stat_card("Available for Sale", str(metrics.get("available_cars", 0)), delta="Ready for Delivery", icon="✅")
     with c3:
-        pl.lovable_stat_card("Delivered Units", str(metrics.get("sold_cars", 44)), delta="YTD Deliveries", icon="📦")
+        pl.lovable_stat_card("Delivered Units", str(metrics.get("sold_cars", 0)), delta="YTD Deliveries", icon="📦")
     with c4:
-        pl.lovable_stat_card("Total Bookings", str(metrics.get("total_bookings", 156)), delta="All Branches", icon="📅")
+        pl.lovable_stat_card("Total Bookings", str(metrics.get("total_bookings", 0)), delta="All Branches", icon="📅")
 
     st.write("")
     show_demand_forecast()

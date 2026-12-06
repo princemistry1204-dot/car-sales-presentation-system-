@@ -1331,7 +1331,7 @@ def login():
     """)
 
 
-def lovable_header(title: str, subtitle: str, badge_text: str = "Live model R² 0.91"):
+def lovable_header(title: str, subtitle: str, badge_text: str = "Live data"):
     """
     Renders the official Lovable AppShell top header with title, subtitle,
     and the status pill badge.
