@@ -535,7 +535,7 @@ def buyer_marketplace_page():
         f_year = st.slider("Year", 1990, 2030, (1990, 2030))
         f_fuel = st.selectbox("Fuel", ["All"] + FUELS)
     with c3:
-        price_range = st.slider("Price (₹)", 0, 20000000, (0, 20000000), step=100000)
+        price_range = st.slider("Price (₹)", 0, 100000000, (0, 100000000), step=100000)
         f_trans = st.selectbox("Transmission", ["All"] + TRANS)
     with c4:
         f_loc = st.text_input("Location", placeholder="e.g. Mumbai")
