@@ -69,7 +69,10 @@ def create_tables():
             username TEXT NOT NULL UNIQUE,
             email TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL,
-            role TEXT NOT NULL DEFAULT 'user'
+            role TEXT NOT NULL DEFAULT 'user',
+            google_id TEXT,
+            first_name TEXT,
+            last_name TEXT
         )
     """)
 
@@ -181,6 +184,26 @@ def create_tables():
             cmd.execute("ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'user'")
         except Exception:
             pass
+
+    # Google Sign-In profile columns (added for existing databases too)
+    cmd.execute("PRAGMA table_info(users)")
+    user_columns = [col[1] for col in cmd.fetchall()]
+    for column, ddl in [
+        ("google_id", "ALTER TABLE users ADD COLUMN google_id TEXT"),
+        ("first_name", "ALTER TABLE users ADD COLUMN first_name TEXT"),
+        ("last_name", "ALTER TABLE users ADD COLUMN last_name TEXT"),
+    ]:
+        if column not in user_columns:
+            try:
+                cmd.execute(ddl)
+            except Exception:
+                pass
+
+    # One Google account maps to at most one user (NULLs are allowed multiple times)
+    cmd.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_id
+        ON users(google_id)
+    """)
 
     # Link each buyer account to its customer record.  Bookings use the
     # customer record, so this makes the buyer's purchase history reliable.

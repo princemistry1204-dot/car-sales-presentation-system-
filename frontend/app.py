@@ -52,7 +52,10 @@ if "logged_in" not in st.session_state:
 # ==============================
 def page_config():
     current_user = st.session_state.get("user", {})
-    username = current_user.get("username", "User") if isinstance(current_user, dict) else "User"
+    username = (
+        (current_user.get("name") or current_user.get("username") or "User")
+        if isinstance(current_user, dict) else "User"
+    )
     role = st.session_state.get("role", "user")
 
     if role == "admin":

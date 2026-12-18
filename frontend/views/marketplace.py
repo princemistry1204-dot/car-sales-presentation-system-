@@ -43,7 +43,9 @@ def _user_id():
 
 def _username():
     u = _user()
-    return u.get("username", "User") if isinstance(u, dict) else "User"
+    if not isinstance(u, dict):
+        return "User"
+    return u.get("name") or u.get("username", "User")
 
 
 def _api_get(path, **params):

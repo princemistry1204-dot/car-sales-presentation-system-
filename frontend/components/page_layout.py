@@ -1091,6 +1091,49 @@ def login():
         font-size: 13px;
     }
 
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0 16px;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--login-border);
+    }
+
+    div[data-testid="stTabs"] .stLinkButton > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 9px;
+        background: #ffffff;
+        color: #1f2937;
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    div[data-testid="stTabs"] .stLinkButton > a:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+        color: #111827;
+    }
+
     .footer {
         margin-top: 22px !important;
         color: #64748b;

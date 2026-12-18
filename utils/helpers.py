@@ -1,6 +1,11 @@
 """Shared helper functions used across the application."""
 
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 # Base URL of the Flask REST API. Override with the API_BASE_URL env var
 # (e.g. when the frontend and backend run on different hosts).

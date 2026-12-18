@@ -47,6 +47,71 @@ def test_login_rejects_bad_password():
     assert resp.status_code == 401
 
 
+def test_admin_login_with_email():
+    resp = client().post("/login", json={
+        "email": "admin@autodrive.com",
+        "password": "admin123",
+        "role": "admin",
+    })
+    assert resp.status_code == 200
+    assert resp.get_json()["success"] is True
+
+
+def test_google_session_requires_ticket():
+    resp = client().post("/auth/google/session", json={})
+    assert resp.status_code == 400
+
+
+def test_google_session_rejects_bad_ticket():
+    resp = client().post("/auth/google/session", json={"ticket": "not-a-real-ticket"})
+    assert resp.status_code == 401
+
+
+def test_register_with_name_and_login_returns_profile():
+    email = "devin-test-register@example.com"
+    # cleanup helper
+    from database.db_connection import connect
+    conn, cur = connect()
+    cur.execute("SELECT id FROM users WHERE email = ?", (email,))
+    row = cur.fetchone()
+    if row:
+        cur.execute("DELETE FROM customer WHERE User_ID = ?", (row[0],))
+        cur.execute("DELETE FROM users WHERE id = ?", (row[0],))
+        conn.commit()
+    conn.close()
+
+    resp = client().post("/register", json={
+        "name": "Devin Test",
+        "email": email,
+        "password": "password123",
+        "role": "user",
+    })
+    assert resp.status_code == 200
+    assert resp.get_json()["success"] is True
+
+    resp = client().post("/login", json={
+        "email": email,
+        "password": "password123",
+        "role": "user",
+    })
+    assert resp.status_code == 200
+    user = resp.get_json()["user"]
+    assert user["name"] == "Devin Test"
+    assert user["first_name"] == "Devin"
+    assert user["last_name"] == "Test"
+    assert user["google_linked"] is False
+
+    # cleanup
+    conn, cur = connect()
+    cur.execute("SELECT id FROM users WHERE email = ?", (email,))
+    row = cur.fetchone()
+    if row:
+        cur.execute("DELETE FROM customer WHERE User_ID = ?", (row[0],))
+        cur.execute("DELETE FROM users WHERE id = ?", (row[0],))
+        conn.commit()
+    conn.close()
+
+
 def test_register_requires_fields():
     resp = client().post("/register", json={})
     assert resp.status_code == 400

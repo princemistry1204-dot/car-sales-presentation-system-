@@ -122,12 +122,15 @@ python -m machine_learning.training.price_trainer    # resale price model
 
 ## Demo Logins
 
-| Role  | Username | Password  |
-|-------|----------|-----------|
-| Admin | `admin`  | `admin123`|
-| Buyer | `buyer`  | `buyer123`|
+| Role  | Email                  | Password  |
+|-------|------------------------|-----------|
+| Admin | `admin@autodrive.com`  | `admin123`|
+| Buyer | `buyer@example.com`    | `buyer123`|
 
-New buyer accounts can self-register from the login page.
+Buyers can also sign in with **Google** (OAuth 2.0) — accounts are created
+automatically on first sign-in. See `.env.example` for the required
+`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` setup. New buyer accounts can
+also self-register with email + password from the login page.
 
 ## Tests
 
@@ -143,6 +146,11 @@ All environment variables are documented in `.env.example`:
 - `STREAMLIT_PORT` — frontend port
 - `API_BASE_URL` — API base URL used by the Streamlit frontend
   (change this when the backend runs on a different host)
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google Sign-In OAuth
+  credentials (authorized redirect URI:
+  `http://127.0.0.1:5000/auth/google/callback`)
+- `STREAMLIT_URL` — Streamlit app URL the backend redirects to after
+  Google sign-in
 
 ## Notes & Known Deviations
 

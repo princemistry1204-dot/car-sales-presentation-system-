@@ -14,7 +14,10 @@ from frontend.views.prediction import show_demand_forecast
 # =========================================================
 def buyer_purchased_cars():
     current_user = st.session_state.get("user", {})
-    username = current_user.get("username", "Buyer") if isinstance(current_user, dict) else "Buyer"
+    username = (
+        (current_user.get("name") or current_user.get("username") or "Buyer")
+        if isinstance(current_user, dict) else "Buyer"
+    )
     user_id = current_user.get("id") if isinstance(current_user, dict) else None
 
     pl.lovable_header("My Vehicle Portfolio", "Your personal purchased and booked car portfolio", badge_text="Buyer Hub")

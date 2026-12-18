@@ -16,7 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from flask import Flask, send_from_directory
+from flask import Flask, redirect, send_from_directory
 
 from backend.config import settings
 from backend.routes import auth_routes, car_routes, prediction_routes
@@ -30,6 +30,12 @@ create_tables()
 app.register_blueprint(auth_routes.auth_bp)
 app.register_blueprint(car_routes.car_bp)
 app.register_blueprint(prediction_routes.prediction_bp)
+
+
+@app.route("/")
+def index():
+    # The API root has no page of its own — send browsers to the Streamlit app.
+    return redirect(settings.STREAMLIT_URL)
 
 
 # =========================================================
